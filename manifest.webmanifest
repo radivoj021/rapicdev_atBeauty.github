@@ -1,0 +1,51 @@
+{
+  "id": "/?app=at-sajt",
+  "name": "AT Beauty Studio Ana Topalović",
+  "short_name": "AT Beauty",
+  "description": "Usluge, cene i online zakazivanje – AT Beauty Studio Ana Topalović, Novi Sad",
+  "lang": "sr",
+  "start_url": "/index.html?izvor=aplikacija",
+  "scope": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf3f5",
+  "theme_color": "#b5757d",
+  "icons": [
+    {
+      "src": "/img/ikone/ikona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/ikone/ikona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/ikone/ikona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Zakaži termin",
+      "url": "/index.html?izvor=aplikacija#zakazivanje",
+      "icons": [
+        {
+          "src": "/img/ikone/ikona-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://beautyat.rapicdev.rs/manifest.webmanifest"
+    }
+  ]
+}

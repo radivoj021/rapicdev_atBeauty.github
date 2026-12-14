@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Zahtevi sačuvani na ovom telefonu koji NIKAD nisu stigli do salona (nema potvrde servera) se ne prikazuju kao „čeka potvrdu”
+(function(){try{var L=JSON.parse(localStorage.getItem('at_rez_list')||'[]');if(!Array.isArray(L))return;
+  var los=L.filter(function(r){return r&&(!r.id||!r.kljuc)&&r.status!=='cancelled'});if(!los.length)return;
+  localStorage.setItem('at_rez_list',JSON.stringify(L.filter(function(r){return !(r&&(!r.id||!r.kljuc))})));
+  document.addEventListener('DOMContentLoaded',function(){
+    var t=los.map(function(r){var d=new Date(+r.d);return d.getDate()+'.'+(d.getMonth()+1)+'. u '+(r.t||'')}).join(', ');
+    var b=document.createElement('div');b.setAttribute('role','alert');
+    b.style.cssText='margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:14px 16px;border-radius:14px;background:#fdecec;border:1px solid #f1b9b9;color:#7a2330;font:15px/1.45 Lato,system-ui,sans-serif';
+    b.innerHTML='<b style="display:block;margin-bottom:2px">Zahtev nije stigao do salona</b>Termin '+t+' nije sačuvan kod salona. Zakažite ponovo ili nas pozovite.';
+    var h=document.querySelector('header');if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);else document.body.prepend(b);
+  });}catch(e){}})();
+</script>
+<script>
+// „Crna kutija”: greške u pregledaču se beleže na serveru (bez imena, telefona i emaila), da bismo videli problem na bilo kom telefonu
+window.atJavi=function(vrsta,poruka,izvor,linija){try{var b=JSON.stringify({vrsta:vrsta,poruka:String(poruka||'').slice(0,400),izvor:String(izvor||'').slice(-120),linija:linija||0,strana:location.pathname});
+  if(navigator.sendBeacon){navigator.sendBeacon('api/js-greska.php',new Blob([b],{type:'application/json'}))}else{fetch('api/js-greska.php',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}}catch(e){}};
+window.addEventListener('error',function(e){if(e&&e.message)atJavi('js',e.message,e.filename,e.lineno)});
+window.addEventListener('unhandledrejection',function(e){atJavi('promise',e&&e.reason&&(e.reason.message||e.reason))});
+</script>
+<title>AT Beauty Studio Ana Topalović</title>
+<meta name="description" content="Beauty studio Ana Topalović, Novi Sad – profesionalna nega lica i kože: dubinsko čišćenje, hidratacija, anti-age i specijalni tretmani.">
+<!-- Prikaz linka na društvenim mrežama i u porukama (Open Graph). Pri prelasku na drugi domen promenite adrese ispod. -->
+<link rel="canonical" href="https://beautyat.rapicdev.rs/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:site_name" content="AT Beauty Studio Ana Topalović">
+<meta property="og:title" content="AT Beauty Studio Ana Topalović – nega lica i kože, Novi Sad">
+<meta property="og:description" content="Profesionalna nega lica i kože kod Voždove kapije u Novom Sadu. Pogledajte usluge i cene i zakažite termin online.">
+<meta property="og:url" content="https://beautyat.rapicdev.rs/">
+<meta property="og:image" content="https://beautyat.rapicdev.rs/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b5757d">
+<link rel="icon" type="image/png" sizes="32x32" href="img/ikone/favicon-32.png">
+<link rel="apple-touch-icon" href="img/ikone/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/ios-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/ios-1536x2048.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AT Beauty">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>.js-app[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#c48d93; --rose-dark:#a0636b; --wine:#3a2e28; --blush:#f9e9e7; --blush2:#fdf7f6;
+  --gold:#b89068; --gold-l:#f3d4d5; --ink:#2f2622; --muted:#846b6f;
+  --serif:'Playfair Display',Georgia,serif;--caps:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes',cursive; --sans:'Lato',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--blush2);line-height:1.6;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:10px;line-height:1}
+.logo .at{font-family:var(--serif);font-weight:600;font-size:52px;letter-spacing:-2px;
+  background:linear-gradient(160deg,#f6e2b8 0%,#d4a865 45%,#a87b3d 70%,#e9cf9b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .txt{display:flex;flex-direction:column;align-items:center}
+.logo .scr{font-family:var(--script);font-size:30px;color:var(--gold-l);margin-bottom:-2px}
+.logo .name{font-size:12px;letter-spacing:4px;color:#fff;font-weight:500}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#b5757d,#c48d93 50%,#b5757d);box-shadow:0 2px 18px rgba(110,60,66,.25)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;max-width:1400px;gap:28px}
+nav ul{display:flex;gap:20px;list-style:none}
+.logo,.logo *,nav a,header .btn{white-space:nowrap}
+nav a{color:#fff;font-size:13px;letter-spacing:.6px;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a.active{border-color:var(--gold-l)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--wine);background:linear-gradient(180deg,#fbe9c6,#e6c48a);padding:14px 26px;border-radius:40px;border:1px solid #fff6e2;
+  box-shadow:0 6px 18px rgba(140,90,40,.25);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(140,90,40,.3)}
+.btn svg{width:18px;height:18px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:.3s}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#fbeceb 0%,#fbeceb 38%,transparent 60%)}
+.hero-img{position:absolute;inset:0 0 0 auto;width:62%;background:url(img/hero.jpg) center/cover no-repeat}
+.hero-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fbeceb 0%,rgba(244,236,228,.6) 18%,transparent 45%)}
+.hero .wrap{position:relative;padding-top:60px;padding-bottom:90px;min-height:480px}
+.eyebrow{display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--wine)}
+.eyebrow::after{content:"";width:100px;height:1px;background:var(--rose)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6vw,68px);line-height:1.02;color:var(--rose-dark);margin:16px 0 14px;max-width:520px}
+.hero p.lead{font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--ink);max-width:340px;margin-bottom:28px}
+.perks{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.perk{display:flex;align-items:center;gap:10px;font-size:14px}
+.perk i{width:40px;height:40px;border-radius:50%;border:1px solid var(--rose);display:grid;place-items:center;color:var(--rose)}
+.perk i svg{width:20px;height:20px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px}
+
+/* Features */
+.features{background:var(--blush2)}
+.features .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:34px;padding-bottom:34px}
+.feat{display:flex;gap:16px;align-items:center;padding:6px 22px;border-right:1px solid #eed7d7}
+.feat:last-child{border:0}
+.feat svg{width:52px;height:52px;flex:none;color:var(--gold)}
+.feat h3{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--wine);line-height:1.1}
+.feat p{font-size:12.5px;color:var(--muted)}
+
+/* Sections */
+section{scroll-margin-top:82px}
+.sec{padding:70px 0}
+.title{display:flex;align-items:center;gap:30px;justify-content:center;margin-bottom:44px}
+.title::before,.title::after{content:"";flex:1;max-width:320px;height:1px;background:linear-gradient(90deg,transparent,var(--rose))}
+.title::after{background:linear-gradient(90deg,var(--rose),transparent)}
+.title h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4vw,46px);color:var(--wine);text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:-26px auto 44px}
+
+/* Services */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(120,70,76,.12);transition:transform .25s,box-shadow .25s;cursor:pointer}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(120,70,76,.2)}
+.card img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.card .cb{padding:18px 20px 20px}
+.card h3{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.card h3 span{width:28px;height:28px;border-radius:50%;background:var(--blush);color:var(--rose-dark);display:grid;place-items:center;font-family:var(--sans);font-size:14px;flex:none}
+.card p{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+/* Pricing */
+.pricing{background:linear-gradient(180deg,#fcf1f0,#fbeeee)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pbox{background:#fff;border-radius:16px;padding:30px 34px;box-shadow:0 8px 26px rgba(120,70,76,.1)}
+.pbox h3{font-family:var(--serif);font-size:28px;color:var(--rose-dark);margin-bottom:12px}
+.row{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed #eed7d7}
+.row:last-child{border:0}
+.row .n{font-weight:500}
+.row .n small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.row .dots{flex:1}
+.row .p{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--wine);white-space:nowrap}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.about-img{position:relative}
+.about-img img{border-radius:200px 200px 16px 16px;aspect-ratio:4/5;object-fit:cover;object-position:60% center;box-shadow:0 16px 40px rgba(120,70,76,.25)}
+.about-img::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold);border-radius:200px 200px 16px 16px;z-index:-1}
+.about h3{font-family:var(--script);font-size:46px;color:var(--rose);font-weight:400;line-height:1}
+.about h2{font-family:var(--serif);font-size:42px;color:var(--wine);margin-bottom:18px;line-height:1.1}
+.about p{color:#8a6a6e;margin-bottom:14px}
+.stats{display:flex;gap:36px;margin-top:26px}
+.stats b{display:block;font-family:var(--serif);font-size:38px;color:var(--rose-dark);line-height:1}
+.stats span{font-size:13px;color:var(--muted)}
+
+/* Gallery */
+.gallery{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.gal div{border-radius:12px;background-size:cover;background-position:center;transition:transform .3s}
+.gal div:hover{transform:scale(1.02)}
+.gal .big{grid-column:span 2;grid-row:span 2}
+.ig{text-align:center;margin-top:30px}
+.ig a{color:var(--rose-dark);font-weight:500;border-bottom:1px solid var(--gold)}
+
+/* Contact / booking */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.contact-grid>*{min-width:0}
+.info{background:linear-gradient(160deg,#c48d93,#a0636b);color:#fff;border-radius:18px;padding:38px}
+.info h3{font-family:var(--serif);font-size:32px;margin-bottom:22px}
+.info li{list-style:none;display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.info li svg{width:22px;height:22px;flex:none;color:var(--gold-l);margin-top:2px}
+.info li small{display:block;opacity:.8;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.info a{border-bottom:1px solid rgba(255,255,255,.4)}
+.hours{margin-top:10px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
+.hours div{display:flex;justify-content:space-between;padding:3px 0}
+form{background:#fff;border-radius:18px;padding:38px;box-shadow:0 8px 26px rgba(120,70,76,.12)}
+form h3{font-family:var(--serif);font-size:32px;color:var(--wine);margin-bottom:6px}
+form>p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block}
+input,select,textarea{width:100%;margin-top:6px;padding:13px 14px;border:1px solid #eed7d7;border-radius:10px;font:inherit;font-size:15px;background:var(--blush2);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-l);border-color:var(--gold)}
+.full{grid-column:1/-1}
+textarea{resize:vertical;min-height:80px}
+form .btn{margin-top:22px;border:0}
+.result{display:none;margin-top:22px;padding:20px;border-radius:12px;background:var(--blush);border:1px solid #eed7d7}
+.result.show{display:block}
+.result pre{white-space:pre-wrap;font-family:var(--sans);font-size:14px;background:#fff;padding:14px;border-radius:8px;margin:10px 0}
+.result .acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn-o{display:inline-flex;padding:10px 18px;border-radius:30px;border:1px solid var(--rose);color:var(--rose-dark);background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+
+/* Obaveštenja ispod headera – lebde preko sadržaja, ne guraju ga */
+.notices{position:absolute;left:0;right:0;top:100%;z-index:40;box-shadow:0 8px 20px rgba(110,60,66,.14)}
+nav{z-index:70}
+.notices:empty{display:none}
+.notice{background:linear-gradient(90deg,#fff4dc,#fdebc8);border-bottom:1px solid var(--gold-l);color:var(--wine);animation:slideDown .4s ease}
+.notice .wrap{display:flex!important;align-items:center;gap:12px;height:auto!important;padding-top:10px;padding-bottom:10px}
+.n-ic{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:1px solid var(--gold);display:grid;place-items:center;color:#a87b3d}
+.n-ic svg{width:18px;height:18px;animation:pulse 2s infinite}
+.n-txt{flex:1;min-width:0;line-height:1.35;font-size:13.5px}
+.n-txt b{display:block;font-size:14px}
+.n-txt span{color:#8a5a62}
+.n-x{width:30px;height:30px;flex:none;border:0;background:transparent;color:var(--wine);font-size:24px;line-height:1;cursor:pointer;border-radius:50%}
+.n-x:hover{background:rgba(255,255,255,.6)}
+.notice.ok{background:linear-gradient(90deg,#e6f6ea,#d6f0dd);border-color:#9fd6ad;color:#1e6b34}
+.notice.ok .n-ic{border-color:#5fbf78;color:#2e8b47}
+.notice.ok .n-ic svg{animation:none}
+.notice.ok .n-txt span{color:#3f7a50}
+.notice.ok .n-x{color:#1e6b34}
+.notice.no{background:linear-gradient(90deg,#fdeaea,#f9dcdc);border-color:#efb3b3;color:#8a2323}
+.notice.no .n-ic{border-color:#e08a8a;color:#b3261e}
+.notice.no .n-txt span{color:#9a4a4a}
+.notice.no .n-x{color:#8a2323}
+/* Kompaktno – 2+ obaveštenja, svako u jednom redu */
+.notices.multi .notice .wrap{gap:10px;padding-top:6px;padding-bottom:6px;min-height:38px}
+.notices.multi .n-ic{width:24px;height:24px}
+.notices.multi .n-ic svg{width:14px;height:14px}
+.notices.multi .n-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.notices.multi .n-txt b{display:inline;font-size:13px}
+.notices.multi .n-x{width:24px;height:24px;font-size:20px}
+.notices.multi .notice+.notice{border-top:1px solid rgba(201,160,99,.35)}
+.n-more{display:block;background:linear-gradient(90deg,#fcf1f0,#f6e4e4)!important;border-color:#eed7d7!important;color:var(--wine);text-decoration:none}
+.n-more .n-ic{border-color:var(--rose)!important;color:var(--rose-dark)!important;font-size:11px}
+.n-more .n-txt span{color:var(--muted)!important}
+.n-link-s{text-decoration:none;align-self:center}
+@media (max-width:700px){.notices.multi .n-link-s{font-size:11.5px}.notices.multi .n-txt{font-size:12.5px}.notices.multi .n-txt b{font-size:12.5px}.notices.multi .notice .wrap{gap:8px;padding-left:16px;padding-right:16px}}
+@media (max-width:700px){.notices:not(.multi) .n-link-s{white-space:normal;text-align:right;max-width:84px;line-height:1.25;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b5757d}}
+.notices.one .n-txt{line-height:1.3}
+.notices.one .n-txt span{display:block;font-size:12.5px}
+.notices.one .n-ic{font-size:14px}
+.n-link{flex:none;font-size:12.5px;font-weight:600;color:var(--rose-dark);white-space:nowrap;border-bottom:1px solid var(--gold)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Booking app */
+.book-sec{background:linear-gradient(180deg,#fbeeee,#fdf7f6)}
+.book-sec .booker{max-width:720px;margin:0 auto;scroll-margin-top:92px}
+.contact-grid.single{grid-template-columns:1fr;max-width:720px;margin:0 auto}
+.bk-q-s{font-weight:400;color:var(--muted);font-size:13px}
+.svc .ck{width:22px;height:22px;flex:none;border-radius:6px;border:1.5px solid #e8c9cb;display:grid;place-items:center;font-size:13px;color:transparent;transition:.2s}
+.svc.sel .ck{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.svc .l{display:flex;align-items:center;gap:12px}
+.total{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:#fff4dc;border:1px solid var(--gold-l);font-size:14px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.total.show{display:flex}
+.total b{font-family:var(--serif);font-size:19px;color:var(--wine)}
+.booker{background:#fff;border-radius:18px;padding:34px;box-shadow:0 8px 26px rgba(120,70,76,.12);display:flex;flex-direction:column}
+.bk-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.bk-head h3{font-family:var(--serif);font-size:30px;color:var(--wine);line-height:1.1}
+.steps{display:flex;gap:6px}
+.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--blush);color:var(--muted);transition:.3s}
+.steps i.on{background:var(--rose-dark);color:#fff}
+.steps i.ok{background:var(--gold-l);color:var(--wine)}
+.bk-step{display:none;animation:fade .35s}
+.bk-step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.bk-q{font-weight:600;margin-bottom:14px;color:var(--ink)}
+.svc-list{display:grid;gap:10px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:14px 16px;border:1.5px solid #f0dedd;border-radius:12px;background:var(--blush2);cursor:pointer;font:inherit;color:var(--ink);transition:.2s}
+.svc:hover{border-color:var(--rose)}
+.svc.sel{border-color:var(--rose-dark);background:#f9eaea;box-shadow:inset 0 0 0 1px var(--rose-dark)}
+.svc b{font-weight:600;display:block;font-size:15px}
+.svc small{color:var(--muted);font-size:12.5px}
+.svc .pr{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--wine);white-space:nowrap}
+.month{font-family:var(--serif);font-size:20px;color:var(--rose-dark);margin-bottom:8px;text-transform:capitalize}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.day{flex:none;width:60px;padding:10px 0;border-radius:12px;border:1.5px solid #f0dedd;background:var(--blush2);text-align:center;cursor:pointer;font:inherit;color:var(--ink);scroll-snap-align:start;transition:.2s}
+.day small{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.5px}
+.day b{font-family:var(--serif);font-size:22px;line-height:1.2}
+.day.sel{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.day.sel small{color:#f2dfde}
+.day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots-lbl{font-size:13px;color:var(--muted);margin:12px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.slot{padding:10px 0;border-radius:10px;border:1.5px solid #f0dedd;background:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink);transition:.2s}
+.slot:hover{border-color:var(--rose)}
+.slot.sel{background:var(--gold-l);border-color:var(--gold);color:var(--wine);font-weight:600}
+.slot:disabled{opacity:.3;cursor:not-allowed}
+.f-hint{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.err{color:#b3261e;font-size:13px;min-height:18px;margin-top:8px}
+.bk-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid #f5e6e6}
+.bk-nav .btn{border:0}
+.bk-nav .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.done-ic{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:28px;color:#fff;background:linear-gradient(160deg,var(--rose),var(--rose-dark))}
+.bk-hint{text-align:center;color:var(--muted);font-size:14px;margin:-6px 0 16px}
+.summary{background:var(--blush2);border:1px solid #f0dedd;border-radius:12px;padding:16px 18px;font-size:14.5px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.summary span{color:var(--muted)}
+.summary b{text-align:right}
+.send{display:grid;gap:10px;margin-top:18px}
+.send .btn,.send .btn-o{justify-content:center;width:100%;text-align:center;padding:14px}
+.send-main{border:0!important;font-size:15px!important;padding:17px!important}
+.send-main:disabled{opacity:.6;cursor:wait;transform:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;margin:6px 0 2px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#f0dedd}
+.send{grid-template-columns:1fr 1fr}
+.send .send-main,.send .or{grid-column:1/-1}
+.send-wa,.send-vb{gap:8px;align-items:center}
+.send-wa svg,.send-vb svg{width:20px;height:20px}
+.send-wa{color:#1f9d45!important;border-color:#7fd69a!important}
+.send-vb{color:#7360f2!important;border-color:#b9b0f7!important}
+.copied{text-align:center;font-size:13px;color:var(--rose-dark);min-height:18px;margin-top:8px}
+
+.edit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 0 16px;padding:10px 14px;border-radius:10px;background:#fff4dc;border:1px dashed var(--gold);font-size:13px;color:var(--wine)}
+.edit-bar[hidden]{display:none}
+.edit-bar button{flex:none;border:0;background:none;color:var(--rose-dark);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+
+/* Kalendar */
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-top span{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--rose-dark);text-transform:capitalize}
+.cal-nav{width:40px;height:40px;border-radius:50%;border:1.5px solid #f0dedd;background:#fff;color:var(--rose-dark);font-size:22px;line-height:1;cursor:pointer}
+.cal-nav:disabled{opacity:.3;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-h{text-align:center;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:4px 0}
+.cd{aspect-ratio:1;border-radius:10px;border:1.5px solid #f0dedd;background:var(--blush2);font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:.15s;padding:0}
+.cd:hover:not(:disabled){border-color:var(--rose)}
+.cd.today{box-shadow:inset 0 0 0 1px var(--gold)}
+.cd.sel{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.cd:disabled{background:transparent;border-color:transparent;color:#dcc3c5;cursor:not-allowed}
+.slots-lbl{scroll-margin-top:96px}
+.slot.busy{text-decoration:line-through;background:#f8eded!important;color:#b39a9d!important;opacity:.75}
+.slot-note{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Testimonials */
+.testi{background:linear-gradient(180deg,#fff,#fdf7f6)}
+.t-track{display:flex;flex-direction:column;gap:18px;max-width:760px;margin:0 auto}
+.t-card{position:relative;background:#fff;border-radius:18px;padding:34px 28px 26px;box-shadow:0 8px 26px rgba(120,70,76,.1);border:1px solid #f5e6e6}
+.t-card::before{content:"“";position:absolute;top:-6px;right:22px;font-family:var(--serif);font-size:110px;line-height:1;color:var(--gold-l)}
+.t-tag{position:absolute;top:14px;left:14px;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:#fff4dc;color:#8a6420;border:1px dashed var(--gold);padding:3px 8px;border-radius:20px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:16px;margin:8px 0 10px}
+.t-card blockquote{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink);font-style:italic}
+.t-card figcaption{display:flex;align-items:center;gap:12px;margin-top:20px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;color:#fff;background:linear-gradient(160deg,var(--rose),var(--rose-dark))}
+.t-card figcaption b{display:block;font-size:14.5px}
+.t-card figcaption small{color:var(--muted);font-size:12.5px}
+.t-dots{display:none}
+.st-off{color:#efd9da}
+.t-empty{text-align:center;color:var(--muted);font-style:italic}
+.rate-cta{text-align:center;margin-top:30px}
+.rate-cta{display:flex;flex-direction:column;align-items:center;gap:16px}
+.all-link{font-weight:700;font-size:15px;color:#9a5b63;border-bottom:1px solid #b5757d;padding-bottom:2px}
+.rate-btn{padding:14px 30px;font-size:15px}
+.rate-btn .st{color:#f3d9a8;font-size:18px;line-height:1}
+
+/* Footer */
+footer{background:linear-gradient(90deg,#f2dddd,#f6e4e4,#f2dddd);border-top:2px solid var(--gold-l)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:26px;flex-wrap:wrap}
+footer .logo .at{background:linear-gradient(160deg,#b89068,#8e6530 60%,#b89068);-webkit-background-clip:text;background-clip:text}
+footer .logo .scr{color:var(--rose-dark)}
+footer .logo .name{color:var(--wine)}
+.fi{display:flex;gap:28px;font-size:14px;flex-wrap:wrap}
+.fi span{display:flex;gap:8px;align-items:center}
+.fi svg{width:18px;height:18px;color:var(--rose-dark)}
+.soc{display:flex;gap:10px}
+.soc a{width:36px;height:36px;border-radius:50%;border:1px solid var(--rose-dark);display:grid;place-items:center;color:var(--rose-dark);transition:.2s}
+.soc a:hover{background:var(--rose-dark);color:#fff}
+.soc svg{width:17px;height:17px}
+.copy{text-align:center;font-size:12px;color:var(--muted);padding:12px;border-top:1px solid rgba(120,70,76,.15)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* Sticky donja traka (mobilni) */
+.stickybar{display:none}
+@media (max-width:1000px){
+  .stickybar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(253,247,246,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--gold-l);
+    box-shadow:0 -6px 20px rgba(110,60,66,.15);transform:translateY(110%);transition:transform .35s ease}
+  .stickybar.show{transform:none}
+  .stickybar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border-radius:30px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0;white-space:nowrap}
+  .stickybar svg{width:18px;height:18px}
+  .sb-call{border:1.5px solid var(--rose-dark);color:var(--rose-dark);background:#fff}
+  .sb-book{color:var(--wine);background:linear-gradient(180deg,#fbe9c6,#e6c48a);box-shadow:0 4px 12px rgba(140,90,40,.25)}
+  footer .copy{padding-bottom:calc(14px + 76px + env(safe-area-inset-bottom))!important}
+}
+
+/* Responsive */
+@media (max-width:1320px){
+  nav{position:fixed;top:82px;z-index:70;left:0;right:0;background:#b5757d;max-height:0;overflow:hidden;transition:max-height .35s}
+  nav.open{max-height:calc(100svh - var(--h,82px));overflow-y:auto}
+  nav ul{flex-direction:column;gap:0;padding:10px 24px 20px}
+  nav li a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+  .burger{display:block}
+  header .wrap{gap:16px}
+  header .btn{margin-left:auto;padding:11px 20px;font-size:13px}
+}
+@media (max-width:1000px){
+  header .btn{display:none}
+  .features .wrap{grid-template-columns:1fr 1fr;gap:20px}
+  .feat{border:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .price-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .logo .at{font-size:42px}.logo .scr{font-size:24px}.logo .name{font-size:10px;letter-spacing:3px}
+  .hero{background:#fbeceb}
+  .hero-img{position:absolute;inset:0 0 auto 0;width:100%;height:58svh;background-position:62% center}
+  .hero-img::before{background:linear-gradient(0deg,#fbeceb 0%,rgba(244,236,228,.85) 22%,transparent 55%)}
+  .hero .wrap{padding-top:0;padding-bottom:70px;min-height:0}
+  .hero-main{min-height:calc(100svh - 82px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:22px}
+  .hero h1{margin:10px 0 10px}
+  .hero p.lead{font-size:21px;margin-bottom:20px;max-width:none}
+  .hero-main .btn{align-self:stretch;justify-content:center;padding:16px 20px}
+  .perks{margin-top:10px}
+  .features .wrap{grid-template-columns:1fr}
+  .eyebrow{font-size:11px;letter-spacing:3px}.eyebrow::after{display:none}
+  .perks{gap:14px 20px}
+  .cards{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .pbox,.booker,.info{padding:24px 18px}
+  .bk-head h3{font-size:25px}
+  .title{gap:14px}
+  .stats{gap:22px}
+  .gal{grid-auto-rows:150px}
+  footer .wrap{justify-content:center;text-align:center}
+  .fi{justify-content:center}
+}
+
+/* =====================================================================
+   NOVI DIZAJN – krem / taupe (preklapa prethodne stilove)
+   ===================================================================== */
+:root{--cream:#fdf7f6;--cream2:#f9e9e7;--taupe:#b5757d;--taupe-d:#86675455;--line:#ecd0d1}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans)}
+h1,h2,h3{letter-spacing:0}
+
+/* Dugmad – puna taupe boja, bele slova */
+.btn{background:#b5757d!important;color:#fff!important;border:0!important;border-radius:12px!important;
+  box-shadow:0 6px 16px rgba(120,70,76,.22)!important;text-transform:uppercase;letter-spacing:.6px;font-family:var(--sans);font-weight:700}
+.btn:hover{background:#a0636b!important}
+.btn svg{color:#fff}
+.btn-o{border-radius:12px;border-color:#d4a5aa;color:#9a5b63}
+
+/* Logo: AT | Beauty Studio / ANA TOPALOVIĆ */
+.logo{gap:14px}
+.logo .at{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:58px;letter-spacing:-3px;
+  background:linear-gradient(175deg,#3a2e28 0%,#8f5560 38%,#b48a5c 52%,#e3c79d 60%,#8f6a45 72%,#3a2e28 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding-right:14px;border-right:1.5px solid #3a2e28;line-height:.95}
+.logo .txt{align-items:center}
+.logo .scr{font-family:var(--script);font-size:34px;color:#2f2622;margin-bottom:0;line-height:1}
+.logo .name{font-family:var(--caps);font-weight:600;font-size:16px;letter-spacing:2.5px;color:#2f2622;margin-top:2px}
+
+/* Header */
+header{background:var(--cream)!important;box-shadow:0 1px 0 #f0dbda,0 4px 18px rgba(110,60,66,.06)!important}
+header .wrap{height:96px}
+@media (min-width:1321px){nav .m-only{display:none}}
+@media (min-width:1321px){nav ul{gap:28px!important}}
+nav a{color:#2f2622!important;font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:.8px;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{border-color:#b5757d!important}
+nav a.active{font-weight:700}
+.burger span{background:#2f2622!important}
+header > .wrap > .btn{padding:14px 24px}
+@media (max-width:1320px){
+  nav{background:var(--cream)!important;top:96px;box-shadow:0 10px 24px rgba(110,60,66,.12)}
+  nav li a{border-bottom:1px solid #f2dfde!important}
+}
+
+/* Hero – fotografija salona, logo i dugme u sredini */
+.hero{background:#f6e2e2!important;min-height:0}
+.hero .hero-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  background:var(--hero,url(img/salon.jpg)) center/cover no-repeat!important}
+.hero .hero-img::after{content:"";position:absolute;inset:0;background:rgba(246,206,212,.22);mix-blend-mode:multiply;pointer-events:none}
+.hero .wrap{z-index:2}
+.hero .hero-img::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 34% 62% at 50% 46%,rgba(251,236,236,.78),rgba(251,236,236,.35) 55%,transparent 75%)!important}
+.hero .wrap{position:relative;display:flex;justify-content:center;padding:0 24px!important;min-height:clamp(380px,29vw,520px)!important}
+.hero .hero-main{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0;min-height:inherit}
+.hero-logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.hero-logo .at{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(84px,9vw,124px);letter-spacing:-6px;line-height:.9;
+  background:linear-gradient(175deg,#4a3a2e 0%,#6b5240 30%,#c09468 48%,#f0dcb8 56%,#b48a5c 66%,#5a4434 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(110,60,66,.18))}
+.hero-logo .scr{font-family:var(--script);font-size:clamp(46px,5vw,64px);color:#2f2622;margin-top:-4px}
+.hero-logo .name{font-family:var(--caps);font-weight:600;font-size:clamp(20px,2vw,28px);letter-spacing:5px;color:#2f2622;margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#heroCta{margin-top:26px;padding:16px 34px;font-size:19px;text-transform:none;letter-spacing:.2px;border-radius:14px!important;font-weight:700}
+.hero .eyebrow,.hero h1:not(.sr),.hero .lead,.hero .perks,.hero .wave{display:none!important}
+
+/* Naslovi sekcija */
+.title{gap:34px}
+.title::before,.title::after{background:#8a6a6e!important;height:1px;max-width:280px;opacity:.6}
+.title h2{font-family:var(--serif);font-weight:400;color:#2f2622;font-size:clamp(32px,3.6vw,42px)}
+.sub{color:#7e6669}
+
+/* Usluge – kartice sa ikonicama */
+#usluge{background:var(--cream)}
+.svc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1000px;margin:0 auto}
+@media (max-width:760px){.svc-cards{grid-template-columns:1fr}}
+.svc-card{display:flex;gap:22px;align-items:flex-start;background:#fffcfc;border:1px solid #f0d9d8;border-radius:8px;padding:24px 26px;
+  box-shadow:0 4px 14px rgba(110,60,66,.06);transition:transform .25s,box-shadow .25s;cursor:pointer;color:inherit}
+.svc-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(110,60,66,.12)}
+.svc-card .ic{flex:none;width:62px;height:62px;color:#4a3a2e}
+.svc-card .ic svg{width:100%;height:100%}
+.svc-card h3{font-family:var(--serif);font-weight:500;font-size:24px;color:#2f2622;line-height:1.15}
+.svc-card p{font-size:14.5px;color:#5e4a4d;margin:6px 0 10px}
+.svc-card .more{font-weight:700;font-size:15px;color:#9a5b63}
+
+/* Tim */
+.team{background:var(--cream2);padding:34px 0}
+.team .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center}
+.team h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,36px);color:#2f2622;display:flex;align-items:center;gap:30px}
+.team h2::after{content:"";width:90px;height:1px;background:#8a6a6e;opacity:.6}
+.member{display:flex;align-items:center;gap:20px;min-width:240px}
+.member .ph{width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:28px;color:#9a5b63;
+  background:linear-gradient(160deg,#fdf5f5,#f1d9da);border:3px solid #fff;box-shadow:0 4px 14px rgba(110,60,66,.15);overflow:hidden}
+.member .ph img{width:100%;height:100%;object-fit:cover}
+.member b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;color:#2f2622}
+.member span{font-size:14.5px;color:#5e4a4d}
+
+/* Ostale sekcije u novoj paleti */
+.pricing{background:var(--cream)!important}
+.pbox,.booker,form,.t-card{border-radius:10px!important;box-shadow:0 4px 18px rgba(110,60,66,.08)!important;border:1px solid #f0dddc}
+.pbox h3,.about h2,.bk-head h3,form h3{font-family:var(--serif);font-weight:500;color:#2f2622}
+.row .p{font-family:var(--serif);color:#4a3a2e}
+.book-sec{background:linear-gradient(180deg,#f9e9e7,#fdf7f6)!important}
+.steps i.on{background:#b5757d!important;color:#fff!important}
+.steps i.ok{background:#f3d4d5!important;color:#4a3a2e!important}
+.svc.sel{background:#f9eaea!important;border-color:#a0636b!important;box-shadow:inset 0 0 0 1px #a0636b!important}
+.svc.sel .ck{background:#a0636b!important;border-color:#a0636b!important}
+.cd.sel,.day.sel{background:#a0636b!important;border-color:#a0636b!important;color:#fff!important}
+.slot.sel{background:#f3d4d5!important;border-color:#b5757d!important;color:#2f2622!important}
+.cal-top span,.month{font-family:var(--serif)!important;color:#4a3a2e!important}
+.total{background:#fcefee!important;border-color:#f0d0d2!important}
+.total b{color:#4a3a2e}
+.done-ic{background:linear-gradient(160deg,#c48d93,#a0636b)!important}
+.edit-bar{background:#fcefee!important;border-color:#b89068!important;color:#3a2e28!important}
+.about{background:var(--cream)}
+.about h3{color:#b5757d!important}
+.about-img img{border-radius:180px 180px 10px 10px!important}
+.stats b{font-family:var(--serif);color:#9a5b63!important}
+.gallery{background:#fffcfc!important}
+.gal div{border-radius:8px!important}
+.testi{background:linear-gradient(180deg,#fffcfc,#fcf1f0)!important}
+.t-card blockquote{font-family:var(--serif);font-size:18px}
+.av{background:linear-gradient(160deg,#c48d93,#a0636b)!important}
+#kontakt{background:var(--cream2)!important}
+.info{background:linear-gradient(160deg,#c48d93,#a0636b)!important;border-radius:12px!important}
+.info h3{font-family:var(--serif);font-weight:500}
+
+/* Obaveštenja */
+.n-more{background:#f9e9e7!important;border-color:#f0d9d8!important}
+.n-more .n-ic{border-color:#b5757d!important;color:#9a5b63!important}
+.n-link{color:#9a5b63!important;border-color:#b5757d!important}
+
+/* Sticky traka (mobilni) */
+.stickybar{background:rgba(253,247,246,.97)!important;border-top:1px solid #f0d9d8!important}
+.sb-call{border-color:#a0636b!important;color:#9a5b63!important;border-radius:12px!important}
+.sb-book{background:#b5757d!important;color:#fff!important;border-radius:12px!important}
+.backbar{background:rgba(253,247,246,.97)!important;border-top:1px solid #f0d9d8!important}
+.backbar a{background:#b5757d!important;color:#fff!important;border-radius:12px!important}
+
+/* Moje rezervacije */
+.act-edit{background:#b5757d!important;color:#fff!important;border-radius:12px!important}
+.act-del{border-radius:12px!important}
+.head h1{font-family:var(--serif);font-weight:400;color:#2f2622}
+.grp{color:#9a5b63!important}
+.rc{border-left-color:#b89068}
+.rc-when{font-family:var(--serif);font-weight:500;color:#2f2622}
+
+/* Footer – taupe traka */
+footer{background:#b5757d!important;border-top:0!important;color:#fff}
+footer .wrap{justify-content:center!important;gap:0!important;padding-top:24px!important;padding-bottom:24px!important}
+footer .logo{display:none}
+.fi{gap:0!important}
+.fi span{padding:4px 48px;border-right:1px solid rgba(255,255,255,.45);font-size:15.5px;color:#fff}
+.fi svg{color:#fff!important;width:20px!important;height:20px!important}
+.soc{padding-left:44px}
+.soc a{border-color:#fff!important;color:#fff!important;width:38px!important;height:38px!important}
+.soc a:hover{background:#fff!important;color:#b5757d!important}
+.copy{color:rgba(255,255,255,.8)!important;border-top:1px solid rgba(255,255,255,.2)!important}
+
+/* Mobilni */
+@media (max-width:1000px){
+  .fi span{border:0;padding:6px 14px}
+  .soc{padding-left:0}
+  footer .wrap{flex-direction:column;gap:14px!important}
+}
+@media (max-width:700px){
+  header .wrap{height:76px}
+  nav{top:76px}
+  .logo{gap:10px}
+  .logo .at{font-size:44px;padding-right:10px}
+  .logo .scr{font-size:26px}
+  .logo .name{font-size:12.5px;letter-spacing:2px}
+  .hero .hero-img{background-position:64% center!important}
+  .hero .hero-img::before{background:radial-gradient(ellipse 85% 26% at 50% 50%,rgba(251,236,236,.72),rgba(251,236,236,.25) 70%,transparent 100%)!important}
+  .hero .wrap{min-height:calc(100svh - 76px)!important}
+  .hero .hero-main{min-height:calc(100svh - 76px)!important;justify-content:flex-end!important;padding:0 0 22px!important;width:100%}
+  .hero-logo{margin:auto 0}
+  #heroCta{align-self:stretch;justify-content:center;margin-top:0;font-size:17px}
+  .svc-card{padding:20px}
+  .team .wrap{flex-direction:column;align-items:flex-start;gap:20px}
+  .team h2::after{width:60px}
+  .fi{flex-direction:column;align-items:center}
+}
+
+/* ručica za prevlačenje menija nagore (telefon) */
+.nav-handle{display:none}
+@media (max-width:1320px){
+  .nav-handle{display:block;width:44px;height:5px;border-radius:5px;background:#e8c9cb;margin:2px auto 12px}
+  nav{touch-action:pan-y;overscroll-behavior:contain}
+}
+
+/* Hamburger → X, uz rotaciju od 90° udesno */
+.burger{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.burger span{transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .2s ease;transform-origin:center}
+.burger.x{transform:rotate(90deg)}
+.burger.x span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0;transform:scaleX(.2)}
+.burger.x span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* Kontakt forma */
+.cform-wrap{max-width:720px;margin:0 auto 26px}
+.cform h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin-bottom:6px}
+.cform .cf-lead{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+.cform .fg{gap:14px 16px}
+.cform textarea{min-height:130px}
+.cform .cf-req{font-size:12px;color:var(--muted);margin-top:8px}
+.cform .btn{align-self:flex-start;margin-top:6px;border:0}
+.cform .btn svg{width:18px;height:18px}
+.cform .btn:disabled{opacity:.6;cursor:wait}
+.map-box{margin-top:22px}
+.map-box iframe{display:block;width:100%;height:280px;border:0;border-radius:16px;box-shadow:0 8px 22px rgba(120,70,76,.12);background:#f8e3e8}
+.map-nav{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:0;background:#fff!important;color:#a0636b!important}
+.map-nav svg{width:18px;height:18px}
+.cf-done[hidden],.cform[hidden]{display:none!important}
+.cf-done{text-align:center;align-items:center}
+.cf-done .done-ic{margin:4px auto 12px}
+.cf-done .btn-o{margin-top:6px;padding:12px 22px}
+.cform input.bad{border-color:#d9534f!important;box-shadow:0 0 0 1px #d9534f inset}
+@media (max-width:700px){.cform .btn{align-self:stretch;justify-content:center}.cform h3{font-size:24px}}
+
+/* Desktop: početna sekcija od zaglavlja do donje ivice ekrana */
+@media (min-width:1001px){
+  .hero .wrap{min-height:calc(100vh - var(--hdr,96px))!important;min-height:calc(100svh - var(--hdr,96px))!important}
+}
+/* Potpis izrade sajta u podnožju */
+.copy .made a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.copy .made a:hover{opacity:.85}
+
+/* Obavezna polja i poruka o grešci u formi za zakazivanje */
+.f-req{font-size:12px;color:var(--muted);margin-top:8px}
+.booker input.bad{border-color:#d9534f!important;box-shadow:0 0 0 1px #d9534f inset}
+/* Napomena o privatnosti ispod dugmadi za slanje */
+.priv-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.priv-note a{color:#9a5b63;text-decoration:underline;text-underline-offset:2px}
+.send .priv-note,.bk-step .priv-note{text-align:center}
+/* Veća površina za dodir (izgled ostaje isti) */
+.info li a{display:inline-block;padding:10px 0;margin:-10px 0}
+.all-link{display:inline-block;padding:12px 4px;margin:-12px -4px}
+.copy a{display:inline-block;padding:12px 2px;margin:-12px -2px}
+
+/* ====== Traka „Instalirajte našu aplikaciju” (ispod zaglavlja) ====== */
+.apb[hidden]{display:none!important}
+.apb{padding:12px 12px 14px;background:var(--cream,#fbf6f3)}
+.apb-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 10px;border-radius:16px;
+  background:linear-gradient(135deg,#fbe9ea,#f6dfe2);border:1px solid #f0cfd3;box-shadow:0 6px 18px rgba(110,60,66,.12)}
+.apb-ph{flex:none;width:58px;height:70px;transform:rotate(-8deg);filter:drop-shadow(0 4px 6px rgba(60,30,35,.28))}
+.apb-t{flex:1;min-width:0}
+.apb-t b{display:block;font-family:var(--sans);font-weight:700;font-size:17px;line-height:1.25;color:#6e2e3c}
+.apb-t span{display:block;font-size:12.5px;line-height:1.45;color:#6b5a5d;margin-top:3px}
+.apb-btn{flex:none;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:11px 16px;border-radius:14px;
+  background:linear-gradient(180deg,#b5757d,#954f5c);color:#fff;font:600 14px/1.25 var(--sans);text-align:left;box-shadow:0 4px 12px rgba(120,50,62,.3)}
+.apb-btn svg{width:22px;height:22px;flex:none}
+.apb-btn:active{transform:scale(.98)}
+@media(min-width:701px){.apb-in{padding:14px 18px}.apb-t b{font-size:19px}.apb-t span{font-size:14px}.apb-btn{padding:13px 22px;font-size:15px}}
+@media(max-width:380px){.apb-in{gap:10px}.apb-ph{width:48px;height:58px}.apb-t b{font-size:15px}.apb-btn{padding:10px 12px;font-size:13px}}
+/* naslovna se skrati za visinu trake, pa dugme „Zakažite” ostaje na ekranu */
+body.has-apb .hero .wrap{min-height:calc(100svh - var(--hdr,96px) - var(--apb,0px))!important}
+@media (max-width:700px){body.has-apb .hero .wrap,body.has-apb .hero .hero-main{min-height:calc(100svh - var(--hdr,76px) - var(--apb,0px))!important}}
+.apb-hint{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:200;background:#fff;color:#2f2622;border-radius:14px;
+  box-shadow:0 10px 30px rgba(80,40,48,.28);padding:16px 44px 16px 16px;font:15px/1.5 var(--sans);max-width:460px;margin:0 auto}
+.apb-hint b{display:block;margin-bottom:4px}
+.apb-hint button{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:none;font-size:22px;color:#846b6f;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- SVG ikonice -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+  <symbol id="okc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.5 10.6 6.1V8H8v3.3h2.6V22H14V11.3h2.6L17 8h-3z"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.3V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path d="M4 20 14 10"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18M6 3l3 6M18 3l-3 6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-8-5.3-8-11.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15.7 12 21 12 21z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="#pocetna" class="logo" aria-label="AT Beauty studio Ana Topalović">
+      <span class="at">AT</span>
+      <span class="txt"><span class="scr">Beauty Studio</span><span class="name">ANA TOPALOVIĆ</span></span>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#pocetna" class="active">Početna</a></li>
+        <li><a href="#usluge">Usluge</a></li>
+        <li><a href="#o-nama">O nama</a></li>
+        <li><a href="#cenovnik">Cenovnik</a></li>
+        <li class="m-only"><a href="#booker">Zakazivanje</a></li>
+        <li><a href="#galerija">Galerija</a></li>
+        <li class="m-only"><a href="#utisci">Utisci</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li class="js-app m-only" hidden><a href="#aplikacija" id="appInstall">Preuzmi aplikaciju</a></li>
+        <li><a href="moje-rezervacije.html" class="nav-my">Moje rezervacije</a></li>
+      </ul>
+      <div class="nav-handle" aria-hidden="true"></div>
+    </nav>
+    <a href="#booker" class="btn"><svg><use href="#cal"/></svg>Zakaži termin</a>
+    <button class="burger" id="burger" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+  <div class="notices" id="notices" role="status" aria-live="polite"></div>
+</header>
+
+<div class="apb" id="appBanner" hidden>
+  <div class="apb-in">
+    <svg class="apb-ph" viewBox="0 0 58 70" aria-hidden="true">
+      <defs><linearGradient id="apbGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd3a0"/><stop offset=".45" stop-color="#b8894c"/><stop offset=".7" stop-color="#8e6530"/><stop offset="1" stop-color="#d9b77c"/></linearGradient>
+      <linearGradient id="apbScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4f3"/><stop offset="1" stop-color="#f3dcdc"/></linearGradient></defs>
+      <rect x="6" y="1" width="46" height="68" rx="8" fill="#1d1416"/>
+      <rect x="9" y="5" width="40" height="60" rx="5" fill="url(#apbScr)"/>
+      <rect x="23" y="2.6" width="12" height="2" rx="1" fill="#3a2c2f"/>
+      <text x="29" y="41" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="19" font-weight="500" fill="url(#apbGold)" letter-spacing="-1">AT</text>
+    </svg>
+    <div class="apb-t"><b>Instalirajte našu aplikaciju</b><span>Brže zakazivanje i vaše rezervacije uvek pri ruci.</span></div>
+    <button type="button" class="apb-btn" id="apbBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Preuzmi<br>aplikaciju</span></button>
+  </div>
+</div>
+
+
+<section class="hero" id="pocetna">
+  <div class="hero-img" role="img" aria-label="Enterijer salona Beauty studio Ana Topalović"></div>
+  <div class="wrap">
+    <div class="hero-main">
+      <div class="hero-logo" aria-hidden="true"><span class="at">AT</span><span class="scr">Beauty Studio</span><span class="name">ANA TOPALOVIĆ</span></div>
+      <h1 class="sr">Beauty studio Ana Topalović – profesionalna nega lica i kože, Novi Sad</h1>
+      <a href="#booker" class="btn" id="heroCta">Zakažite svoj tretman →</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C 360 70, 720 0, 1080 25 S 1440 20, 1440 20 V60 H0z" fill="#fdf3f5"/><path d="M0 30 C 360 70, 720 0, 1080 25 S 1440 20, 1440 20" fill="none" stroke="#d9b679" stroke-width="2"/></svg>
+</section>
+
+<section class="sec" id="usluge">
+  <div class="wrap">
+    <div class="title"><h2>Naše Usluge</h2></div>
+    <p class="sub" id="tUsluge">Svaki tretman počinje analizom kože, kako bismo izabrali preparate i postupak koji odgovaraju baš vama.</p>
+    <div class="svc-cards" id="svcCards">
+      <a href="#booker" data-svc="0" class="svc-card rv"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M32 6c-12 0-20 9-20 22 0 14 9 28 20 28s20-14 20-28C52 15 44 6 32 6z"/><path d="M13 26c8-1 15-6 19-14 3 7 10 12 19 14"/><path d="M22 31c2 1.6 5 1.6 7 0M35 31c2 1.6 5 1.6 7 0"/><path d="M28 44c2.6 2 5.4 2 8 0"/><path d="M32 33v5"/></svg></span><span><h3>Nega lica</h3><p>Dubinsko čišćenje, hidratacija i obnova</p><span class="more">Saznajte više ›</span></span></a>
+      <a href="#booker" data-svc="1" class="svc-card rv"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M32 6C25 18 16 28 16 40a16 16 0 0 0 32 0C48 28 39 18 32 6z"/><path d="M38 46a8 8 0 0 1-6 4"/></svg></span><span><h3>Hidratacija</h3><p>Intenzivna nega i revitalizacija kože</p><span class="more">Saznajte više ›</span></span></a>
+      <a href="#booker" data-svc="2" class="svc-card rv"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 6h32M16 58h32"/><path d="M20 6c0 14 12 18 12 26S20 44 20 58M44 6c0 14-12 18-12 26s12 12 12 26"/><path d="M25 54c2-5 5-8 7-8s5 3 7 8z" fill="currentColor" opacity=".55"/></svg></span><span><h3>Anti-age tretmani</h3><p>Učvršćivanje, podmlađivanje i lifting</p><span class="more">Saznajte više ›</span></span></a>
+      <a href="#booker" data-svc="4" class="svc-card rv"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M26 10c1.6 11 5.6 15 16.6 16.6C31.6 28.2 27.6 32.2 26 43.2 24.4 32.2 20.4 28.2 9.4 26.6 20.4 25 24.4 21 26 10z"/><path d="M46 34c.9 5.6 3 7.7 8.6 8.6-5.6.9-7.7 3-8.6 8.6-.9-5.6-3-7.7-8.6-8.6 5.6-.9 7.7-3 8.6-8.6zM48 6c.5 3 1.6 4.1 4.6 4.6-3 .5-4.1 1.6-4.6 4.6-.5-3-1.6-4.1-4.6-4.6 3-.5 4.1-1.6 4.6-4.6z"/></svg></span><span><h3>Specijalni tretmani</h3><p>LED terapija i ciljana nega problematične kože</p><span class="more">Saznajte više ›</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="tim">
+  <div class="wrap">
+    <h2 id="tTim">Upoznajte Naš Tim</h2>
+    <div id="timList" style="display:contents">
+    <div class="member rv"><span class="ph">AT</span><div><b>Ana Topalović</b><span>Vlasnik i estetičar</span></div></div>
+    <div class="member rv"><span class="ph">MP</span><div><b>Marija Petrović</b><span>Estetičar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pricing" id="cenovnik">
+  <div class="wrap">
+    <div class="title"><h2>Cenovnik</h2></div>
+    <div class="price-grid" id="priceGrid">
+      <div class="pbox rv">
+        <h3>Nega lica</h3>
+        <div class="row"><div class="n">Dubinsko čišćenje lica<small>analiza kože, piling, ekstrakcija, maska</small></div><div class="dots"></div><div class="p">3.500 RSD</div></div>
+        <div class="row"><div class="n">Hidratantni tretman<small>serum, ampula, hidro maska</small></div><div class="dots"></div><div class="p">3.000 RSD</div></div>
+        <div class="row"><div class="n">Anti-age tretman<small>učvršćivanje i podmlađivanje</small></div><div class="dots"></div><div class="p">4.500 RSD</div></div>
+        <div class="row"><div class="n">Hemijski piling<small>ujednačavanje tena i teksture</small></div><div class="dots"></div><div class="p">4.000 RSD</div></div>
+      </div>
+      <div class="pbox rv">
+        <h3>Specijalni tretmani</h3>
+        <div class="row"><div class="n">LED terapija<small>kao dodatak tretmanu ili samostalno</small></div><div class="dots"></div><div class="p">1.500 RSD</div></div>
+        <div class="row"><div class="n">Tretman za aknoznu kožu<small>čišćenje + umirujuća nega</small></div><div class="dots"></div><div class="p">3.800 RSD</div></div>
+        <div class="row"><div class="n">Masaža lica<small>opuštanje i limfna drenaža</small></div><div class="dots"></div><div class="p">2.000 RSD</div></div>
+        <div class="row"><div class="n">Konsultacije i analiza kože<small>preporuka kućne nege</small></div><div class="dots"></div><div class="p">besplatno</div></div>
+      </div>
+    </div>
+    <p class="note" id="tCenovnik">Paketi od 4+ tretmana uz popust. Za tačnu cenu i preporuku javite se – rado ćemo vas posavetovati.</p>
+  </div>
+</section>
+
+<section class="sec book-sec" id="zakazivanje">
+  <div class="wrap">
+    <div class="title"><h2>Online zakazivanje</h2></div>
+    <p class="sub" id="tZak">Izaberite jedan ili više tretmana, termin koji vam odgovara i pošaljite nam zahtev.</p>
+      <div class="booker rv" id="booker">
+        <div class="bk-head">
+          <h3>Rezervišite termin</h3>
+          <div class="steps" id="steps"><i class="on">1</i><i>2</i><i>3</i><i>4</i></div>
+        </div>
+        <div class="edit-bar" id="editBar" hidden><span>✎ <b>Izmena rezervacije</b> · <span id="editWhen"></span></span><button type="button" id="editCancel">Odustani</button></div>
+
+        <!-- Korak 1 -->
+        <div class="bk-step on" data-step="1">
+          <p class="bk-q">Izaberite tretmane <small class="bk-q-s">(možete izabrati više)</small></p>
+          <div class="svc-list" id="svcList"></div>
+          <div class="total" id="total"></div>
+        </div>
+
+        <!-- Korak 2 -->
+        <div class="bk-step" data-step="2">
+          <p class="bk-q">Izaberite datum i vreme</p>
+          <div class="month" id="month" hidden></div>
+          <div id="days"></div>
+          <div class="slots-lbl" id="slotsLbl"></div>
+          <div class="slots" id="slots"></div>
+          <p class="err" id="err2"></p>
+        </div>
+
+        <!-- Korak 3 -->
+        <div class="bk-step" data-step="3">
+          <p class="bk-q">Vaši podaci</p>
+          <div class="fg">
+            <div class="full"><label>Ime i prezime *<input id="fIme" autocomplete="name" autocapitalize="words"></label></div>
+            <div class="full"><label>Telefon *<input id="fTel" type="tel" autocomplete="tel" placeholder="06x xxx xxxx"></label></div>
+            <div class="full"><label>Email <span style="font-weight:400;opacity:.75">(neobavezno)</span><input id="fMail" type="email" autocomplete="email" placeholder="ime@primer.com"></label><small class="f-hint">Ako ga upišete, na njega stiže potvrda termina. Bez emaila potvrdu vidite ovde na sajtu, a salon vam se javlja telefonom.</small></div>
+            <input id="fHp" tabindex="-1" autocomplete="off" data-lpignore="true" data-form-type="other" style="position:absolute;left:-9999px" aria-hidden="true">
+            <div class="full"><label>Napomena (opciono)<textarea id="fNap" placeholder="Tip kože, alergije, pitanja…"></textarea></label></div>
+          </div>
+          <p class="f-req">* obavezna polja</p>
+          <p class="err" id="err"></p>
+        </div>
+
+        <!-- Korak 4 -->
+        <div class="bk-step" data-step="4">
+          <div class="done-ic">✓</div>
+          <p class="bk-q" style="text-align:center">Proverite podatke</p>
+          <p class="bk-hint">Ako je sve u redu, potvrdite rezervaciju.</p>
+          <div class="summary" id="summary"></div>
+          <div class="send">
+            <button type="button" class="btn send-main" id="sendMain"><svg><use href="#cal"/></svg>Potvrdi rezervaciju</button>
+            <div class="or"><span>ili pošaljite zahtev porukom</span></div>
+            <a class="btn-o send-wa" id="sendWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a class="btn-o send-vb" id="sendVb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.5c-5 0-8.5 2-8.5 8 0 3.4 1.1 5.4 3 6.6V21l3-2.4c.8.1 1.6.2 2.5.2 5 0 8.5-2 8.5-8.3s-3.5-8-8.5-8z"/><path d="M9 7.5c.5-.3 1-.2 1.3.3l.7 1.2c.2.4.1.8-.2 1l-.5.4c.4 1.2 1.3 2.1 2.5 2.6l.4-.5c.3-.3.7-.4 1-.2l1.2.7c.5.3.6.8.3 1.3-.5.8-1.3 1.2-2.2.9A7.6 7.6 0 0 1 8.3 9.6c-.2-.9.1-1.6.7-2.1z" fill="currentColor" stroke="none"/></svg>Viber</a>
+          </div>
+          <p class="err" id="sendErr"></p>
+          <p class="priv-note">Slanjem zahteva prihvatate da vaše podatke koristimo samo za zakazivanje termina. <a href="privatnost.html">Politika privatnosti</a></p>
+        </div>
+
+        <!-- Uspešno poslato -->
+        <div class="bk-step" data-step="5">
+          <div class="done-ic">✓</div>
+          <p class="bk-q" style="text-align:center;font-size:20px" id="doneTitle">Hvala vam!</p>
+          <p class="bk-hint" style="margin:0 0 16px" id="doneTxt">Vaš zahtev za termin je primljen. Čim ga potvrdimo, poslaćemo vam email, a potvrda će se pojaviti i ovde na sajtu.</p>
+          <div class="summary" id="summary2"></div>
+          <button type="button" class="btn-o" id="again" style="margin:18px auto 0;display:flex">Zakaži novi termin</button>
+        </div>
+
+        <div class="bk-nav">
+          <button type="button" class="btn-o" id="bkBack">‹ Nazad</button>
+          <button type="button" class="btn" id="bkNext">Dalje ›</button>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section class="sec about" id="o-nama">
+  <div class="wrap about-grid">
+    <div class="about-img rv"><img id="onFoto" src="img/hero.jpg" alt="Ana Topalović Beauty studio"></div>
+    <div class="rv">
+      <h3 id="tOnNad">Dobrodošli</h3>
+      <h2 id="tOnNas">Mesto gde koža dobija pažnju koju zaslužuje</h2>
+      <p id="tOn1">Beauty studio Ana Topalović nalazi se kod Voždove kapije u Novom Sadu. Specijalizovani smo za profesionalnu negu lica i kože – od dubinskog čišćenja do anti-age i specijalnih tretmana.</p>
+      <p id="tOn2">Verujemo da je svaka koža priča za sebe. Zato svaki tretman prilagođavamo vašem tipu kože, potrebama i željenom rezultatu, uz proverene preparate i miran, prijatan ambijent u kome se zaista opustite.</p>
+      <div class="stats">
+        <div><b id="tS1b">100%</b><span id="tS1t">individualni pristup</span></div>
+        <div><b id="tS2b">4</b><span id="tS2t">vrste tretmana</span></div>
+        <div><b id="tS3b">♥</b><span id="tS3t">zadovoljne klijentkinje</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gallery" id="galerija">
+  <div class="wrap">
+    <div class="title"><h2>Galerija</h2></div>
+    <div class="gal" id="galGrid">
+      <div class="big rv" style="background-image:url(img/salon.jpg)"></div>
+      <div class="rv" style="background-image:url(img/s1.jpg)"></div>
+      <div class="rv" style="background-image:url(img/s2.jpg)"></div>
+      <div class="rv" style="background-image:url(img/s3.jpg)"></div>
+      <div class="rv" style="background-image:url(img/s4.jpg)"></div>
+    </div>
+    <p class="ig">Više fotografija na Instagramu: <a href="https://www.instagram.com/ana_topalovic_beautystudio/" target="_blank" rel="noopener">@ana_topalovic_beautystudio</a></p>
+  </div>
+</section>
+
+<section class="sec testi" id="utisci">
+  <div class="wrap">
+    <div class="title"><h2>Utisci klijentkinja</h2></div>
+    <div class="t-track" id="tTrack">
+      <figure class="t-card rv">
+        <span class="t-tag">Primer</span>
+        <div class="stars">★★★★★</div>
+        <blockquote>Ovde ide pravi utisak vaše klijentkinje – npr. o dubinskom čišćenju lica i atmosferi u studiju.</blockquote>
+        <figcaption><span class="av">A</span><div><b>Ime klijentkinje</b><small>Dubinsko čišćenje lica</small></div></figcaption>
+      </figure>
+      <figure class="t-card rv">
+        <span class="t-tag">Primer</span>
+        <div class="stars">★★★★★</div>
+        <blockquote>Ovde ide drugi utisak – kratko, iskreno, njenim rečima, kopirano iz poruke ili komentara.</blockquote>
+        <figcaption><span class="av">M</span><div><b>Ime klijentkinje</b><small>Hidratantni tretman</small></div></figcaption>
+      </figure>
+      <figure class="t-card rv">
+        <span class="t-tag">Primer</span>
+        <div class="stars">★★★★★</div>
+        <blockquote>Ovde ide treći utisak – idealno o rezultatima posle serije anti-age ili specijalnih tretmana.</blockquote>
+        <figcaption><span class="av">J</span><div><b>Ime klijentkinje</b><small>Anti-age nega</small></div></figcaption>
+      </figure>
+    </div>
+    <p class="t-empty" id="tEmpty" hidden>Još nema objavljenih utisaka – budite prva koja će nas oceniti!</p>
+    <div class="rate-cta">
+      <a href="ocenite-nas.html" class="btn rate-btn"><span class="st">★</span>Ostavite utisak</a>
+      <a href="ocenite-nas.html#svi-utisci" class="all-link" onclick="try{localStorage.setItem('at_goto','utisci')}catch(_){}">Svi utisci ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kontakt" style="background:linear-gradient(180deg,#fdf3f5,#f8e3e8)">
+  <div class="wrap">
+    <div class="title"><h2>Kontakt</h2></div>
+    <div class="cform-wrap">
+      <form class="booker cform rv" id="cForm" novalidate>
+        <h3>Pošaljite nam poruku</h3>
+        <p class="cf-lead">Imate pitanje o tretmanu ili terminu? Pišite nam – odgovaramo u najkraćem roku.</p>
+        <div class="fg">
+          <div class="full"><label>Ime i prezime *<input id="cIme" autocomplete="name" autocapitalize="words" maxlength="80" required></label></div>
+          <div><label>Telefon *<input id="cTel" type="tel" autocomplete="tel" placeholder="06x xxx xxxx" maxlength="40" required></label></div>
+          <div><label>Email<input id="cMail" type="email" autocomplete="email" placeholder="ime@primer.com" maxlength="160"></label></div>
+          <div class="full"><label>Poruka<textarea id="cPor" maxlength="2000" placeholder="Vaša poruka…"></textarea></label></div>
+          <input id="cHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        </div>
+        <p class="cf-req">* obavezna polja</p>
+        <p class="err" id="cErr"></p>
+        <button type="submit" class="btn" id="cSend"><svg><use href="#mail"/></svg>Pošalji poruku</button>
+        <p class="priv-note">Podatke koristimo samo da bismo vam odgovorili. <a href="privatnost.html">Politika privatnosti</a></p>
+      </form>
+      <div class="booker cform cf-done" id="cDone" hidden>
+        <div class="done-ic">✓</div>
+        <h3>Poruka je poslata!</h3>
+        <p class="cf-lead">Hvala vam. Javićemo vam se u najkraćem roku na telefon ili email koji ste ostavili.</p>
+        <button type="button" class="btn-o" id="cAgain">Pošalji novu poruku</button>
+      </div>
+    </div>
+    <div class="contact-grid single">
+      <div class="info rv">
+        <h3>Kontakt</h3>
+        <ul id="kontaktList">
+          <li><svg><use href="#pin"/></svg><div><small>Adresa</small>Voždove kapije, Novi Sad</div></li>
+          <li><svg><use href="#tel"/></svg><div><small>Telefon</small><a href="tel:+381631234567">+381 63 123 45 67</a></div></li>
+          <li><svg><use href="#mail"/></svg><div><small>Email</small><a href="mailto:info@beautystudio-at.rs">info@beautystudio-at.rs</a></div></li>
+          <li><svg><use href="#ig"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/ana_topalovic_beautystudio/" target="_blank" rel="noopener">@ana_topalovic_beautystudio</a></div></li>
+        </ul>
+        <div class="hours" id="hoursBox">
+          <div><span>Ponedeljak – Petak</span><span>09 – 20h</span></div>
+          <div><span>Subota</span><span>09 – 15h</span></div>
+          <div><span>Nedelja</span><span>zatvoreno</span></div>
+        </div>
+        <div class="map-box">
+          <iframe id="mapFrame" title="Mapa – Beauty studio Ana Topalović" src="https://www.google.com/maps?q=Vo%C5%BEdove%20kapije%2C%20Novi%20Sad&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="btn map-nav" id="mapNav" href="https://www.google.com/maps/dir/?api=1&destination=Vo%C5%BEdove%20kapije%2C%20Novi%20Sad" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Navigacija do salona</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="stickybar" id="stickybar" aria-hidden="true">
+  <a href="tel:+381631234567" class="sb-call" id="sbCall"><svg><use href="#tel"/></svg>Pozovite nas</a>
+  <a href="#booker" class="sb-book"><svg><use href="#cal"/></svg>Zakažite termin</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="#pocetna" class="logo"><span class="at">AT</span><span class="txt"><span class="scr">Beauty Studio</span><span class="name">ANA TOPALOVIĆ</span></span></a>
+    <div class="fi" id="footInfo">
+      <span><svg><use href="#pin"/></svg>Voždove kapije, Novi Sad</span>
+      <span><svg><use href="#tel"/></svg>+381 63 123 45 67</span>
+      <span><svg><use href="#mail"/></svg>info@beautystudio-at.rs</span>
+    </div>
+    <div class="soc" id="footSoc">
+      <a href="https://www.instagram.com/ana_topalovic_beautystudio/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg><use href="#fb"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg><use href="#tt"/></svg></a>
+    </div>
+  </div>
+  <div class="copy">© 2026 Beauty studio Ana Topalović · Novi Sad<span class="made"> · <a href="privatnost.html">Politika privatnosti</a> · Izrada sajta: <a href="https://rapicdev.rs" target="_blank" rel="noopener">rapicdev.rs</a></span></div>
+</footer>
+
+<script>
+// Mobilni meni
+const nav=document.getElementById('nav');
+document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+// Aktivna stavka menija
+const links=[...nav.querySelectorAll('a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  let i=0;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<140)i=k});
+  links.forEach((l,k)=>l.classList.toggle('active',k===i));
+},{passive:true});
+
+// Animacija pri skrolu
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Sticky traka kad glavno dugme ode gore
+const bar=document.getElementById('stickybar'),cta=document.getElementById('heroCta');
+const upd=()=>{const r=cta.getBoundingClientRect();const k=document.getElementById('zakazivanje').getBoundingClientRect();
+  const on=r.bottom<0 && !(k.top<innerHeight*.6 && k.bottom>innerHeight*.4);bar.classList.toggle('show',on);bar.setAttribute('aria-hidden',!on)};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+
+
+// ====== Aplikacija za zakazivanje ======
+let PHONE_INTL='381631234567';           // broj za WhatsApp/Viber (bez +)
+let IG='ana_topalovic_beautystudio';
+let HOURS={1:[540,1200],2:[540,1200],3:[540,1200],4:[540,1200],5:[540,1200],6:[540,900]}; // minuti od ponoći; 0=nedelja zatvoreno
+let CLOSED=new Set();   // neradni dani 'YYYY-MM-DD'
+let SVCS=[
+  {n:'Dubinsko čišćenje lica',d:75,p:'3.500 RSD'},
+  {n:'Hidratantni tretman',d:60,p:'3.000 RSD'},
+  {n:'Anti-age tretman',d:75,p:'4.500 RSD'},
+  {n:'Hemijski piling',d:45,p:'4.000 RSD'},
+  {n:'LED terapija',d:30,p:'1.500 RSD'},
+  {n:'Tretman za aknoznu kožu',d:75,p:'3.800 RSD'},
+  {n:'Masaža lica',d:30,p:'2.000 RSD'},
+  {n:'Konsultacije i analiza kože',d:20,p:'besplatno'}
+];
+const st={step:1,svcs:new Set(),day:null,time:null,edit:null};
+const num=p=>parseInt(p.replace(/\D/g,''))||0;
+const fmt=n=>n?n.toLocaleString('de-DE')+' RSD':'besplatno';
+const sel=()=>[...st.svcs].sort((a,b)=>a-b).map(i=>SVCS[i]);
+const totDur=()=>sel().reduce((a,v)=>a+v.d,0);
+const totPr=()=>sel().reduce((a,v)=>a+num(v.p),0);
+const $=id=>document.getElementById(id);
+const DN=['Ned','Pon','Uto','Sre','Čet','Pet','Sub'];
+const MN=['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+const DNF=['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'];
+
+// Usluge
+function buildSvcList(){$('svcList').innerHTML=SVCS.map((v,i)=>`<button type="button" class="svc" data-i="${i}" aria-pressed="false"><span class="l"><span class="ck">✓</span><span><b>${v.n}</b><small>trajanje ~${v.d} min</small></span></span><span class="pr">${v.p}</span></button>`).join('')}
+buildSvcList();
+$('svcList').onclick=e=>{const b=e.target.closest('.svc');if(!b)return;toggleSvc(+b.dataset.i)};
+function toggleSvc(i,force){if(force||!st.svcs.has(i))st.svcs.add(i);else st.svcs.delete(i);
+  if(st.day&&st.time&&!slotsFor(st.day).some(x=>x.t===st.time&&!x.past))st.time=null;renderSvcs()}
+function renderSvcs(){
+  document.querySelectorAll('.svc').forEach(x=>{const on=st.svcs.has(+x.dataset.i);x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});
+  const n=st.svcs.size;$('total').classList.toggle('show',n>0);
+  $('total').innerHTML=n?`<span>Izabrano: <strong>${n}</strong> ${n===1?'tretman':'tretmana'} · ~${totDur()} min</span><span>Ukupno: <b>${fmt(totPr())}</b></span>`:'';
+  upd2();
+}
+
+// Kalendar (mesečni prikaz, do 2 meseca unapred)
+const t0=new Date();t0.setHours(0,0,0,0);
+const maxD=new Date(t0);maxD.setMonth(maxD.getMonth()+2);
+let view=new Date(t0.getFullYear(),t0.getMonth(),1);
+// ---- Zauzeti termini (bez preklapanja) ----
+// 1) rezervacije sa ovog uređaja  2) zauzeti termini sa servera (svih klijentkinja)
+const BUSY={};               // 'YYYY-MM-DD' -> [[od,do],...] u minutama, sa servera
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+function busyFor(d){
+  const out=[...(BUSY[ymd(d)]||[])];
+  try{REZ.forEach(r=>{
+    if(r.status!=='pending'&&r.status!=='confirmed')return;   // samo aktivne rezervacije zauzimaju termin
+    const rd=new Date(r.d);rd.setHours(0,0,0,0);
+    if(rd.getTime()===d.getTime()){const a=toMin(r.t);out.push([a,a+(r.dur||30)])}
+  })}catch(_){}
+  return out;
+}
+async function loadBusy(d){
+  if(!BOOKING_ENDPOINT)return;
+  try{
+    let q=`${BOOKING_ENDPOINT}?zauzeto=${ymd(d)}`;
+    if(st.edit&&st.edit.id)q+=`&osim=${encodeURIComponent(st.edit.id)}`;
+    const r=await fetch(q,{cache:'no-store'});if(!r.ok)return;
+    const j=await r.json();BUSY[ymd(d)]=j.busy||[];
+    if(st.day&&ymd(st.day)===ymd(d)){
+      if(st.time&&slotsFor(d).some(x=>x.t===st.time&&(x.busy||x.past)))st.time=null;
+      renderSlots();upd2();
+    }
+  }catch(_){}
+}
+function slotsFor(d){
+  const h=HOURS[d.getDay()];if(!h||CLOSED.has(ymd(d)))return[];
+  const dur=Math.max(30,totDur()||30);const out=[];const now=new Date();const B=busyFor(d);
+  for(let m=h[0];m+dur<=h[1];m+=30){
+    const tt=new Date(d);tt.setHours(0,m,0,0);
+    const busy=B.some(([a,b])=>m<b&&a<m+dur);
+    out.push({t:`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,past:tt<new Date(now.getTime()+60*60000),busy});
+  }
+  return out;
+}
+const dayOk=d=>d>=t0&&d<=maxD&&slotsFor(d).some(s=>!s.past&&!s.busy);
+const same=(a,b)=>a&&b&&a.getTime()===b.getTime();
+function buildDays(){
+  if(st.day&&!dayOk(st.day)){st.day=null;st.time=null}
+  const y=view.getFullYear(),m=view.getMonth();
+  const first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate();
+  const canPrev=view>new Date(t0.getFullYear(),t0.getMonth(),1), canNext=new Date(y,m+1,1)<=maxD;
+  let h=`<div class="cal-top"><button type="button" class="cal-nav" data-nav="-1" ${canPrev?'':'disabled'} aria-label="Prethodni mesec">‹</button><span>${MN[m]} ${y}</span><button type="button" class="cal-nav" data-nav="1" ${canNext?'':'disabled'} aria-label="Sledeći mesec">›</button></div><div class="cal">`;
+  h+=['Pon','Uto','Sre','Čet','Pet','Sub','Ned'].map(x=>`<span class="cal-h">${x}</span>`).join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let dd=1;dd<=n;dd++){const d=new Date(y,m,dd);const ok=dayOk(d);
+    h+=`<button type="button" class="cd${same(d,st.day)?' sel':''}${same(d,t0)?' today':''}" data-d="${d.getTime()}" ${ok?'':'disabled'}>${dd}</button>`}
+  $('days').innerHTML=h+'</div>';
+}
+$('days').onclick=e=>{
+  const nv=e.target.closest('.cal-nav');if(nv&&!nv.disabled){view=new Date(view.getFullYear(),view.getMonth()+(+nv.dataset.nav),1);buildDays();return}
+  const b=e.target.closest('.cd');if(!b||b.disabled)return;st.day=new Date(+b.dataset.d);st.time=null;buildDays();renderSlots();upd2();loadBusy(st.day);
+  setTimeout(()=>$('slotsLbl').scrollIntoView({behavior:'smooth',block:'start'}),60);
+};
+function renderDays(){$('month').textContent=''}
+function renderSlots(){
+  if(st.day==null){$('slotsLbl').textContent='Izaberite dan da biste videli slobodne termine.';$('slots').innerHTML='';return}
+  const d=st.day;$('slotsLbl').textContent=`Termini za ${DNF[d.getDay()]}, ${d.getDate()}. ${MN[d.getMonth()]}`;
+  const S=slotsFor(d);
+  if(st.time&&S.some(x=>x.t===st.time&&(x.busy||x.past)))st.time=null;
+  // prikazuju se SAMO slobodni termini (zauzeti i prošli se ne nude)
+  const F=S.filter(s=>!s.busy&&!s.past);
+  $('slots').innerHTML=F.length?F.map(s=>`<button type="button" class="slot${st.time===s.t?' sel':''}">${s.t}</button>`).join('')
+    :'<p class="slot-note">Za izabrani dan nema slobodnih termina za ovo trajanje. Izaberite drugi dan.</p>';
+}
+$('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;$('err2').textContent='';st.time=b.textContent;renderSlots();upd2()};
+
+// Navigacija
+function go(n){
+  st.step=n;document.querySelectorAll('.bk-step').forEach(x=>x.classList.toggle('on',+x.dataset.step===n));
+  document.querySelectorAll('#steps i').forEach((x,k)=>{x.className=k+1<n||n===5?'ok':k+1===n?'on':''});
+  $('bkBack').style.visibility=n>1&&n<5?'visible':'hidden';$('bkNext').style.display=n<4?'':'none';document.querySelector('.bk-nav').style.display=n===5?'none':'';
+  $('bkNext').textContent=n===3?'Pregled zahteva ›':'Dalje ›';
+  if(n===2){buildDays();renderDays();renderSlots();if(st.day)loadBusy(st.day)}
+  if(n===4)buildSummary();
+  upd2();
+}
+function valid(){
+  if(st.step===1)return st.svcs.size>0;
+  if(st.step===2)return st.day!=null&&!!st.time&&!slotsFor(st.day).some(x=>x.t===st.time&&(x.busy||x.past));
+  if(st.step===3){const m=$('fMail').value.trim();return $('fIme').value.trim().length>1&&$('fTel').value.replace(/\D/g,'').length>=8&&(!m||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))}   // email je neobavezan
+  return true;
+}
+function upd2(){$('bkNext').disabled=!valid()}
+['fIme','fTel','fMail'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';upd2()}));
+// Poruka ispod forme: koje polje nije ispravno (prikazuje se kad korisnica napusti polje)
+(()=>{const dirnuto=new Set();
+  const PROVERE={fIme:[v=>v.trim().length>1,'Upišite ime i prezime.'],fTel:[v=>v.replace(/\D/g,'').length>=8,'Broj telefona treba da ima najmanje 8 cifara.'],fMail:[v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),'Email adresa nije ispravna (npr. ime@primer.com) – ili ostavite polje prazno.']};
+  function proveri(){const greske=[];for(const id in PROVERE){const el=$(id),[ok,msg]=PROVERE[id],los=dirnuto.has(id)&&!ok(el.value);el.classList.toggle('bad',los);if(los)greske.push(msg)}$('err').textContent=greske.join(' ')}
+  for(const id in PROVERE){$(id).addEventListener('blur',()=>{if($(id).value.trim()||dirnuto.has(id)){dirnuto.add(id);proveri()}});$(id).addEventListener('input',()=>{if(dirnuto.has(id))proveri()})}
+})();
+// ime i prezime: svaka reč počinje velikim slovom
+$('fIme').addEventListener('input',e=>{const el=e.target,p=el.selectionStart,v=el.value.replace(/(^|[\s\-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(_){}}});
+// ime i prezime: svaka reč počinje velikim slovom
+$('fIme').addEventListener('input',e=>{const el=e.target,p=el.selectionStart,v=el.value.replace(/(^|[\s\-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(_){}}});
+$('bkNext').onclick=()=>{if(!valid()){if(st.step===3)$('err').textContent='Unesite ime i ispravan broj telefona'+($('fMail').value.trim()?', i ispravnu email adresu (ili je obrišite).':'.');return}go(st.step+1);$('booker').scrollIntoView({behavior:'smooth',block:'start'})};
+$('bkBack').onclick=()=>{go(st.step-1);$('booker').scrollIntoView({behavior:'smooth',block:'start'})};
+
+function msgText(){
+  const d=st.day;const L=sel();
+  return (st.edit?`Zdravo! Želela bih da izmenim rezervaciju (prethodno: ${whenTxt(st.edit)}) 🌸\nNovi podaci:\n\n`:`Zdravo! Želela bih da zakažem termin 🌸\n\n`)+`${L.length>1?'Tretmani:\n'+L.map(v=>'• '+v.n).join('\n'):'Tretman: '+L[0].n}\nTrajanje: ~${totDur()} min\nUkupno: ${fmt(totPr())}\nDatum: ${DNF[d.getDay()]}, ${d.getDate()}. ${MN[d.getMonth()]}\nVreme: ${st.time}\nIme: ${$('fIme').value.trim()}\nTelefon: ${$('fTel').value.trim()}\nEmail: ${$('fMail').value.trim()}`+($('fNap').value.trim()?`\nNapomena: ${$('fNap').value.trim()}`:'');
+}
+function buildSummary(){
+  const d=st.day;const L=sel();
+  $('summary').innerHTML=`<div><span>${L.length>1?'Tretmani':'Tretman'}</span><b>${L.map(v=>v.n).join('<br>')}</b></div><div><span>Trajanje</span><b>~${totDur()} min</b></div><div><span>Datum</span><b>${DNF[d.getDay()]}, ${d.getDate()}. ${MN[d.getMonth()]}</b></div><div><span>Vreme</span><b>${st.time}</b></div><div><span>Ukupno</span><b>${fmt(totPr())}</b></div><div><span>Ime</span><b>${$('fIme').value.trim().replace(/</g,'&lt;')}</b></div><div><span>Email</span><b>${$('fMail').value.trim().replace(/</g,'&lt;')}</b></div>`;
+  const t=encodeURIComponent(msgText());
+  $('sendWa').href=`https://wa.me/${PHONE_INTL}?text=${t}`;
+  $('sendVb').href=`viber://chat?number=%2B${PHONE_INTL}&draft=${t}`;
+}
+// ====== Potvrda rezervacije (server / CMS) ======
+// Kad sajt dobije server/CMS, ovde upišite adresu API-ja, npr. 'https://beautystudio-at.rs/api/rezervacije'.
+// Dok je prazno, zahtev se ne čuva nigde – klijentkinja samo vidi potvrdu (režim za pregled).
+const BOOKING_ENDPOINT='api/rezervacije.php';
+let bookingId=null,bookingKey=null;
+function payload(){
+  const d=st.day,L=sel();
+  return {
+    tretmani:L.map(v=>({naziv:v.n,trajanje_min:v.d,cena:v.p})),
+    ukupno_trajanje_min:totDur(),ukupna_cena_rsd:totPr(),
+    datum:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
+    vreme:st.time,ime:$('fIme').value.trim(),telefon:$('fTel').value.trim(),email:$('fMail').value.trim(),napomena:$('fNap').value.trim(),hp:$('fHp').value,
+    poslato:new Date().toISOString(),
+    ...(st.edit&&st.edit.id?{action:'update',id:st.edit.id}:{})
+  };
+}
+$('sendMain').onclick=async()=>{
+  const btn=$('sendMain');$('sendErr').textContent='';
+  if(slotsFor(st.day).some(x=>x.t===st.time&&x.busy)){st.time=null;go(2);$('err2').textContent='Već imate rezervaciju u ovom terminu. Izaberite drugo vreme.';return}btn.disabled=true;btn.lastChild.textContent='Šaljem…';
+  try{
+    if(BOOKING_ENDPOINT){
+      const r=await fetch(BOOKING_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+      if(r.status===409){
+        let j={};try{j=await r.json()}catch(_){}
+        if(j.error==='zauzeto'){
+          BUSY[ymd(st.day)]=j.busy||BUSY[ymd(st.day)]||[];st.time=null;go(2);
+          $('slotsLbl').scrollIntoView({behavior:'smooth',block:'start'});
+          $('err2').textContent='Izabrani termin je u međuvremenu zauzet. Molimo izaberite drugo vreme.';
+          return;
+        }
+      }
+      if(!r.ok){let j={};try{j=await r.json()}catch(_){}const e=new Error(String(r.status));e.kod=r.status;e.j=j;throw e}
+      try{const j=await r.json();bookingId=j.id||null;bookingKey=j.kljuc||null}catch(_){}
+      if(!bookingId||!bookingKey){const e=new Error('nepotvrdjeno');e.kod=0;e.j={error:'nepotvrdjeno'};throw e}   // bez potvrde servera nema „poslato”
+    }else{const e=new Error('nema_servera');e.kod=0;e.j={error:'nema_servera'};throw e}
+    const rec={d:st.day.getTime(),t:st.time,status:'pending',id:bookingId||null,kljuc:bookingKey||null,tr:sel().map(v=>v.n),dur:totDur(),pr:totPr(),cr:Date.now(),
+      ime:$('fIme').value.trim(),tel:$('fTel').value.trim(),email:$('fMail').value.trim(),nap:$('fNap').value.trim()};
+    if(st.edit){const i=REZ.findIndex(x=>x.lid===st.edit.lid);rec.lid=st.edit.lid;if(i>-1)REZ[i]=rec;else REZ.push(rec);saveRez(REZ);renderNotices()}
+    else showNotice(rec);
+    $('doneTitle').textContent=st.edit?'Izmena je poslata!':'Hvala vam!';
+    const javimo=$('fMail').value.trim()?'poslaćemo vam email':'javićemo vam se telefonom';
+    $('doneTxt').textContent=st.edit?'Vaša izmenjena rezervacija čeka potvrdu salona. Čim je potvrdimo, '+javimo+', a potvrda će se pojaviti i ovde na sajtu.':'Vaš zahtev za termin je primljen. Čim ga potvrdimo, '+javimo+', a potvrda će se pojaviti i ovde na sajtu.';
+    endEdit();
+    $('summary2').innerHTML=$('summary').innerHTML;go(5);$('booker').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    const j=(e&&e.j)||{},f=(j.fields||[]);
+    window.atJavi&&atJavi('zakazivanje',(e&&e.kod||'mreza')+' '+JSON.stringify(j).slice(0,200));
+    $('sendErr').textContent=
+      e&&e.kod===429?(j.error==='too_many_phone'?'Za ovaj broj telefona je poslato više zahteva u poslednjih sat vremena. Pozovite nas ili pišite na Viber/WhatsApp.':'Previše zahteva sa ove mreže u kratkom roku. Pokušajte za sat vremena ili nas pozovite.')
+      :j.error==='van_radnog_vremena'?'Izabrani termin je van radnog vremena salona. Izaberite drugo vreme.'
+      :j.error==='proslo'?'Termin mora biti najmanje sat vremena od sada. Izaberite kasnije vreme.'
+      :j.error==='validation'?('Proverite podatke: '+f.map(x=>({ime:'ime',telefon:'telefon',email:'email',datum:'datum',vreme:'vreme',tretmani:'tretman'}[x]||x)).join(', ')+'.')
+      :j.error==='nepotvrdjeno'?'Salon nije potvrdio prijem zahteva – rezervacija NIJE sačuvana. Pokušajte ponovo ili nas pozovite.'
+      :j.error==='nema_servera'?'Zakazivanje trenutno nije dostupno. Pozovite nas ili pišite na Viber/WhatsApp.'
+      :e&&e.kod>=500?'Greška na serveru. Pokušajte ponovo za minut ili nas pozovite.'
+      :'Slanje nije uspelo – proverite internet vezu i pokušajte ponovo, ili nam pošaljite zahtev na WhatsApp ili Viber.';
+  }finally{btn.disabled=false;btn.lastChild.textContent=st.edit?'Potvrdi izmenu':'Potvrdi rezervaciju'}
+};
+// Trake sa statusom rezervacija (više rezervacija = više traka, kompaktno)
+// status: 'pending' = čeka se potvrda (ne može da se ugasi), 'confirmed' = potvrđeno (može da se ugasi)
+const KEY='at_rez_list';
+function loadRez(){
+  let L=[];try{L=JSON.parse(localStorage.getItem(KEY)||'[]');
+    const old=JSON.parse(localStorage.getItem('at_rez')||'null');if(old){old.lid=old.lid||Date.now();L.push(old);localStorage.removeItem('at_rez')}}catch(_){}
+  const now=new Date();return L.filter(r=>{const e=new Date(r.d);e.setDate(e.getDate()+1);return e>now});
+}
+function saveRez(L){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(_){} }
+let REZ=loadRez();saveRez(REZ);
+function noticeRow(r,multi,link){
+  const d=new Date(r.d),ok=r.status==='confirmed',cx=r.status==='cancelled',no=r.status==='declined'||cx,done=ok||no;
+  const dn=DNF[d.getDay()][0].toUpperCase()+DNF[d.getDay()].slice(1);
+  const small=innerWidth<700;
+  const when=multi?(small?`${DN[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}. u ${r.t}`:`${DN[d.getDay()]}, ${d.getDate()}. ${MN[d.getMonth()].slice(0,3)} u ${r.t}`):`${dn}, ${d.getDate()}. ${MN[d.getMonth()]} u ${r.t}`;
+  const title=multi?(ok?'Potvrđeno':cx?'Otkazano':no?(small?'Nije dostupan':'Termin nije dostupan'):(small?'Čeka potvrdu':'Čeka se potvrda')):(ok?'Termin je potvrđen – vidimo se!':cx?'Termin je otkazan':no?'Termin nažalost nije dostupan':'Rezervacija poslata – čeka se potvrda');
+  const sub=multi?when:(ok?`${when} · Voždove kapije, Novi Sad`:no?`${when} · ${r.email?'Detalje smo vam poslali na email.':'Javićemo vam se telefonom.'}`:`${when} · ${r.email?'Potvrdu šaljemo i na email.':'Potvrdu vidite ovde na sajtu.'}`);
+  return `<div class="notice${ok?' ok':no?' no':''}"><div class="wrap"><span class="n-ic">${no?'<b style="font-size:15px">!</b>':`<svg><use href="#${ok?'okc':'clock'}"/></svg>`}</span><div class="n-txt"><b>${title}</b>${multi?' · ':''}<span>${sub}</span></div>${link?'<a class="n-link n-link-s" href="moje-rezervacije.html">Moje rezervacije ›</a>':''}${done?`<button type="button" class="n-x" data-lid="${r.lid}" aria-label="Zatvori obaveštenje">×</button>`:''}</div></div>`;
+}
+function renderNotices(){
+  const L=REZ.slice().sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t));
+  const multi=L.length>1, box=$('notices');
+  box.classList.toggle('multi',multi);box.classList.remove('one');
+  if(L.length>1){
+    // Više od jedne: jedna traka sa ukupnim brojem i linkom na "Moje rezervacije"
+    const n=L.length, w=n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'rezervacije':'rezervacija';
+    const c=k=>L.filter(r=>(r.status||'pending')===k).length, pc=c('pending'), oc=c('confirmed'), dc=c('declined'), xc=c('cancelled');
+    const parts=[pc?`${pc} čeka potvrdu`:'',oc?`${oc} potvrđeno`:'',dc?`${dc} nije dostupno`:'',xc?`${xc} otkazano`:''].filter(Boolean).join(', ');
+    box.classList.remove('multi');box.classList.add('one');
+    box.innerHTML=`<a class="notice n-more" href="moje-rezervacije.html"><div class="wrap"><span class="n-ic"><b>${n}</b></span><div class="n-txt"><b>Imate ${n} ${w}</b><span>${parts}</span></div><span class="n-link">Moje rezervacije ›</span></div></a>`;
+    fixOffset();return;
+  }else{
+    // link ide u red bez dugmeta × (ako postoji), inače u prvi
+    let li=L.findIndex(r=>(r.status||'pending')==='pending');if(li<0)li=0;
+    box.innerHTML=L.map((r,i)=>noticeRow(r,multi,i===li)).join('');
+  }
+  fixOffset();
+}
+function showNotice(r){r.lid=Date.now();REZ.push(r);saveRez(REZ);renderNotices()}
+// Poziva se kada salon potvrdi termin (lid = lokalni id rezervacije; bez argumenta potvrđuje sve)
+function confirmBooking(lid){REZ.forEach(r=>{if(lid==null||r.lid===lid)r.status='confirmed'});saveRez(REZ);renderNotices()}
+// Provera statusa na serveru (radi kad se upiše BOOKING_ENDPOINT i server vrati {status:'confirmed'})
+async function checkStatus(){
+  if(!BOOKING_ENDPOINT)return;
+  let ch=false;
+  for(const r of REZ){if(!r.id||(r.status!=='pending'&&r.status!=='confirmed'))continue;
+    try{const res=await fetch(`${BOOKING_ENDPOINT}?id=${encodeURIComponent(r.id)}`,{cache:'no-store'});
+      if(res.status===404){r._gone=true;ch=true;continue}             // trajno obrisana u salonu
+      if(!res.ok)continue;
+      const j=await res.json();
+      if(j.status==='completed'||j.status==='no_show'){r._gone=true;ch=true;continue}
+      if(j.datum&&j.vreme){const [Y,M,D]=j.datum.split('-').map(Number),nd=new Date(Y,M-1,D).getTime();
+        if(nd!==r.d||j.vreme!==r.t){r.d=nd;r.t=j.vreme;ch=true}               // salon je pomerio termin
+        if(j.trajanje&&j.trajanje!==r.dur){r.dur=j.trajanje;ch=true}
+        if(Array.isArray(j.tretmani)&&JSON.stringify(j.tretmani)!==JSON.stringify(r.tr)){r.tr=j.tretmani;r.pr=j.cena;ch=true}}
+      if(j.status&&j.status!==r.status){r.status=j.status;ch=true}}catch(_){}}
+  if(ch){REZ=REZ.filter(r=>!r._gone);saveRez(REZ);renderNotices();for(const k in BUSY)delete BUSY[k];if(st.day){loadBusy(st.day);renderSlots()}}
+}
+// Kad se klijentkinja vrati na sajt (npr. posle brisanja u „Moje rezervacije”), osveži termine
+function refreshRez(){REZ=loadRez();renderNotices();for(const k in BUSY)delete BUSY[k];if(st.day){renderSlots();loadBusy(st.day)}checkStatus()}
+addEventListener('pageshow',e=>{if(e.persisted)refreshRez()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshRez()});
+addEventListener('storage',e=>{if(e.key===KEY)refreshRez()});
+$('notices').onclick=e=>{const x=e.target.closest('.n-x');if(!x)return;REZ=REZ.filter(r=>String(r.lid)!==x.dataset.lid);saveRez(REZ);renderNotices()};
+function fixOffset(){const hd=document.querySelector('header'),h=hd.offsetHeight,nh=$('notices').offsetHeight;document.documentElement.style.setProperty('--hdr',h+'px');nav.style.top=h+'px';nav.style.setProperty('--h',h+'px');$('booker').style.scrollMarginTop=(h+nh+10)+'px';document.querySelectorAll('section').forEach(x=>x.style.scrollMarginTop=(h+nh)+'px')}
+addEventListener('resize',fixOffset);
+let _nw=innerWidth<700;addEventListener('resize',()=>{const w=innerWidth<700;if(w!==_nw){_nw=w;renderNotices()}});
+renderNotices();checkStatus();setInterval(checkStatus,60000);
+
+$('again').onclick=()=>{st.svcs.clear();st.day=null;st.time=null;['fIme','fTel','fMail','fNap'].forEach(i=>$(i).value='');renderSvcs();go(1);$('booker').scrollIntoView({behavior:'smooth',block:'start'})};
+
+// Klik na karticu usluge -> izabrana usluga u zakazivanju
+document.addEventListener('click',e=>{const c=e.target.closest('[data-svc]');if(c){toggleSvc(+c.dataset.svc,true);go(1)}});
+// ====== Izmena rezervacije (dolazak sa stranice "Moje rezervacije") ======
+function whenTxt(r){const d=new Date(r.d);return `${DNF[d.getDay()]}, ${d.getDate()}. ${MN[d.getMonth()]} u ${r.t}`}
+function endEdit(){st.edit=null;$('editBar').hidden=true;$('sendMain').lastChild.textContent='Potvrdi rezervaciju'}
+function startEdit(r){
+  st.edit=r;st.svcs.clear();
+  (r.tr||[]).forEach(n=>{const i=SVCS.findIndex(v=>v.n===n);if(i>-1)st.svcs.add(i)});
+  const d=new Date(r.d);d.setHours(0,0,0,0);
+  view=new Date(d.getFullYear(),d.getMonth(),1);
+  st.day=dayOk(d)?d:null;
+  st.time=st.day&&slotsFor(d).some(x=>x.t===r.t&&!x.past)?r.t:null;
+  $('fIme').value=r.ime||'';$('fTel').value=r.tel||'';$('fMail').value=r.email||'';$('fNap').value=r.nap||'';
+  $('editWhen').textContent=whenTxt(r);$('editBar').hidden=false;
+  $('sendMain').lastChild.textContent='Potvrdi izmenu';
+  renderSvcs();go(1);
+}
+$('editCancel').onclick=()=>{endEdit();st.svcs.clear();st.day=null;st.time=null;['fIme','fTel','fMail','fNap'].forEach(i=>$(i).value='');renderSvcs();go(1);location.href='moje-rezervacije.html'};
+renderSvcs();go(1);
+function initEdit(){
+try{let lid=null;const hm=location.hash.match(/^#edit-(\d+)$/);if(hm){lid=hm[1];history.replaceState(null,'','#booker')}
+  try{const ls=localStorage.getItem('at_edit');if(ls){lid=lid||ls;localStorage.removeItem('at_edit')}}catch(_){}
+  /* izmenu termina radi salon u CMS-u – klijentkinja može samo da otkaže */}catch(_){}
+}
+
+
+// ====== Povratak na istu poziciju (posle „Ostavite utisak”, „Svi utisci”, „Moje rezervacije”) ======
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||!/^(ocenite-nas|moje-rezervacije)\.html/.test(a.getAttribute('href')))return;
+  const y=window.scrollY;let ref=null;
+  document.querySelectorAll('section[id]').forEach(sec=>{if(sec.getBoundingClientRect().top<=2)ref=sec});
+  const d=ref?y-(ref.getBoundingClientRect().top+y):y;
+  try{localStorage.setItem('at_ret',JSON.stringify({id:ref?ref.id:null,d,y,t:Date.now()}))}catch(_){}
+},true);
+let RET=null,retUser=false;
+try{if(localStorage.getItem('at_back')==='1'){localStorage.removeItem('at_back');const r=JSON.parse(localStorage.getItem('at_ret')||'null');if(r&&Date.now()-r.t<3*3600e3)RET=r}}catch(_){}
+function restoreRet(){
+  if(!RET||retUser)return;
+  const sec=RET.id&&document.getElementById(RET.id);
+  const y=sec?sec.getBoundingClientRect().top+window.scrollY+RET.d:RET.y;
+  document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*1.5&&r.bottom>-innerHeight)el.classList.add('in')});
+  window.scrollTo({top:y,left:0,behavior:'instant'});
+}
+if(RET){
+  try{history.scrollRestoration='manual'}catch(_){}
+  restoreRet();setTimeout(restoreRet,60);
+  addEventListener('load',()=>{restoreRet();setTimeout(restoreRet,150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(restoreRet);
+  ['touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>{retUser=true},{once:true,passive:true}));
+  setTimeout(()=>{RET=null},4000);
+}
+
+// ====== Kontakt forma ======
+const KONTAKT_ENDPOINT=BOOKING_ENDPOINT?BOOKING_ENDPOINT.replace('rezervacije.php','kontakt.php'):'';
+(()=>{
+  const f=$('cForm');if(!f)return;
+  $('cIme').addEventListener('input',e=>{const el=e.target,p=el.selectionStart,v=el.value.replace(/(^|[\s\-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(_){}}});
+  ['cIme','cTel','cMail'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('bad');$('cErr').textContent=''}));
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const ime=$('cIme').value.trim(),tel=$('cTel').value.trim(),mail=$('cMail').value.trim(),por=$('cPor').value.trim();
+    const bad=[];
+    if(ime.length<2)bad.push(['cIme','Upišite ime i prezime.']);
+    if(tel.replace(/\D/g,'').length<8)bad.push(['cTel','Upišite ispravan broj telefona.']);
+    if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))bad.push(['cMail','Email adresa nije ispravna.']);
+    if(bad.length){bad.forEach(([id])=>$(id).classList.add('bad'));$('cErr').textContent=bad[0][1];$(bad[0][0]).focus();return}
+    const b=$('cSend');b.disabled=true;b.lastChild.textContent='Šaljem…';
+    try{
+      if(KONTAKT_ENDPOINT){
+        const r=await fetch(KONTAKT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ime,telefon:tel,email:mail,poruka:por,hp:$('cHp').value})});
+        if(r.status===429)throw new Error('limit');
+        if(!r.ok)throw new Error(r.status);
+        let j={};try{j=await r.json()}catch(_){}
+        if(!j.ok)throw new Error('nepotvrdjeno');                 // „poslato” samo kad server potvrdi
+      }else{throw new Error('nema_servera')}
+      f.hidden=true;$('cDone').hidden=false;$('cDone').scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(err){
+      $('cErr').textContent=err.message==='limit'?'Poslali ste više poruka za kratko vreme. Pokušajte kasnije ili nas pozovite.':err.message==='nepotvrdjeno'?'Salon nije potvrdio prijem poruke – poruka NIJE poslata. Pokušajte ponovo ili nas pozovite.':err.message==='nema_servera'?'Slanje poruka trenutno nije dostupno. Pozovite nas ili pišite na Viber/WhatsApp.':'Slanje nije uspelo. Proverite internet vezu i pokušajte ponovo.';
+      window.atJavi&&atJavi('kontakt',err.message);
+    }finally{b.disabled=false;b.lastChild.textContent='Pošalji poruku'}
+  });
+  $('cAgain').onclick=()=>{f.reset();f.hidden=false;$('cDone').hidden=true;$('cIme').focus()};
+})();
+
+// ====== Sadržaj iz admin panela (CMS) ======
+const CONTENT_ENDPOINT=BOOKING_ENDPOINT?BOOKING_ENDPOINT.replace('rezervacije.php','sadrzaj.php'):'';
+const escH=x=>String(x??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const ICONS={
+  lice:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M32 6c-12 0-20 9-20 22 0 14 9 28 20 28s20-14 20-28C52 15 44 6 32 6z"/><path d="M13 26c8-1 15-6 19-14 3 7 10 12 19 14"/><path d="M22 31c2 1.6 5 1.6 7 0M35 31c2 1.6 5 1.6 7 0"/><path d="M28 44c2.6 2 5.4 2 8 0"/><path d="M32 33v5"/></svg>',
+  kap:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M32 6C25 18 16 28 16 40a16 16 0 0 0 32 0C48 28 39 18 32 6z"/><path d="M38 46a8 8 0 0 1-6 4"/></svg>',
+  pescanik:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 6h32M16 58h32"/><path d="M20 6c0 14 12 18 12 26S20 44 20 58M44 6c0 14-12 18-12 26s12 12 12 26"/><path d="M25 54c2-5 5-8 7-8s5 3 7 8z" fill="currentColor" opacity=".55"/></svg>',
+  zvezde:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M26 10c1.6 11 5.6 15 16.6 16.6C31.6 28.2 27.6 32.2 26 43.2 24.4 32.2 20.4 28.2 9.4 26.6 20.4 25 24.4 21 26 10z"/><path d="M46 34c.9 5.6 3 7.7 8.6 8.6-5.6.9-7.7 3-8.6 8.6-.9-5.6-3-7.7-8.6-8.6 5.6-.9 7.7-3 8.6-8.6z"/></svg>',
+  list:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 54C12 28 28 12 54 10c-2 26-18 42-44 44z"/><path d="M10 54 38 26"/></svg>',
+  srce:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 54S10 40 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 16-22 30-22 30z"/></svg>'
+};
+const DANI_V=['Nedelja','Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota'];
+function setTxt(id,v){const el=$(id);if(el&&v!=null&&v!=='')el.textContent=v}
+function applyContent(c){
+  const T=c.tekstovi||{},K=c.kontakt||{};
+  // usluge + cenovnik
+  if(Array.isArray(c.usluge)&&c.usluge.length){
+    const keep=[...st.svcs].map(i=>SVCS[i]&&SVCS[i].n);
+    SVCS=c.usluge.map(u=>({n:u.naziv,d:u.trajanje,p:fmt(u.cena),c:u.kategorija,o:u.opis}));
+    st.svcs=new Set(keep.map(n=>SVCS.findIndex(v=>v.n===n)).filter(i=>i>-1));
+    buildSvcList();renderSvcs();
+    const cats=[...new Set(SVCS.map(v=>v.c))];
+    $('priceGrid').innerHTML=cats.map(cat=>`<div class="pbox rv in"><h3>${escH(cat)}</h3>${SVCS.filter(v=>v.c===cat).map(v=>`<div class="row"><div class="n">${escH(v.n)}${v.o?`<small>${escH(v.o)}</small>`:''}</div><div class="dots"></div><div class="p">${v.p}</div></div>`).join('')}</div>`).join('');
+  }
+  // radno vreme + neradni dani
+  if(c.radno_vreme){HOURS={};for(const [d,v] of Object.entries(c.radno_vreme))if(v)HOURS[+d]=[toMin(v[0]),toMin(v[1])];
+    const rows=[];[1,2,3,4,5,6,0].forEach(d=>{const v=c.radno_vreme[d];const txt=v?`${v[0].replace(/:00$/,'')} – ${v[1].replace(/:00$/,'')}h`:'zatvoreno';
+      const last=rows[rows.length-1];if(last&&last.txt===txt)last.to=d;else rows.push({from:d,to:d,txt})});
+    $('hoursBox').innerHTML=rows.map(r=>`<div><span>${DANI_V[r.from]}${r.to!==r.from?' – '+DANI_V[r.to]:''}</span><span>${r.txt}</span></div>`).join('');
+  }
+  CLOSED=new Set(c.neradni||[]);
+  // istaknute usluge
+  if(Array.isArray(c.kartice))$('svcCards').innerHTML=c.kartice.map(k=>{const i=SVCS.findIndex(v=>v.n===k.usluga);
+    return `<a href="#booker" ${i>-1?`data-svc="${i}"`:''} class="svc-card rv in"><span class="ic">${ICONS[k.ikona]||ICONS.lice}</span><span><h3>${escH(k.naslov)}</h3><p>${escH(k.opis)}</p><span class="more">Saznajte više ›</span></span></a>`}).join('');
+  // tekstovi
+  setTxt('tUsluge',T.usluge_podnaslov);setTxt('tTim',T.tim_naslov);setTxt('tCenovnik',T.cenovnik_napomena);setTxt('tZak',T.zakazivanje_podnaslov);
+  setTxt('tOnNad',T.onama_nadnaslov);setTxt('tOnNas',T.onama_naslov);setTxt('tOn1',T.onama_tekst1);setTxt('tOn2',T.onama_tekst2);
+  [1,2,3].forEach(i=>{setTxt('tS'+i+'b',T['stat'+i+'_broj']);setTxt('tS'+i+'t',T['stat'+i+'_tekst'])});
+  if(c.onama_foto)$('onFoto').src=c.onama_foto;
+  // tim
+  if(Array.isArray(c.tim))$('timList').innerHTML=c.tim.map(m=>{const ini=(m.ime||'').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('');
+    return `<div class="member rv in"><span class="ph">${m.foto?`<img src="${escH(m.foto)}" alt="${escH(m.ime)}">`:escH(ini)}</span><div><b>${escH(m.ime)}</b><span>${escH(m.uloga||'')}</span></div></div>`}).join('');
+  // galerija
+  if(Array.isArray(c.galerija))$('galGrid').innerHTML=c.galerija.map((g,i)=>`<div class="${i===0?'big ':''}rv in" role="img" aria-label="${escH(g.opis||'Fotografija iz salona')}" ${g.opis?`title="${escH(g.opis)}"`:''} style="background-image:url('${escH(g.foto)}')"></div>`).join('');
+  // naslovna
+  if(c.naslovna)document.querySelector('.hero-img').style.setProperty('--hero',`url("${c.naslovna}")`);
+  // kontakt
+  if(K.telefon){let dg=K.telefon.replace(/\D/g,'');if(dg.startsWith('0'))dg='381'+dg.slice(1);PHONE_INTL=dg;}
+  const tel=K.telefon?K.telefon.replace(/[^\d+]/g,''):'';
+  if(tel){$('sbCall').href='tel:'+tel}
+  if(K.adresa){const q=encodeURIComponent(K.adresa),mu=`https://www.google.com/maps?q=${q}&output=embed`;if($('mapFrame').src!==mu)$('mapFrame').src=mu;$('mapNav').href=`https://www.google.com/maps/dir/?api=1&destination=${q}`}
+  $('kontaktList').innerHTML=
+    (K.adresa?`<li><svg><use href="#pin"/></svg><div><small>Adresa</small>${escH(K.adresa)}</div></li>`:'')+
+    (K.telefon?`<li><svg><use href="#tel"/></svg><div><small>Telefon</small><a href="tel:${escH(tel)}">${escH(K.telefon)}</a></div></li>`:'')+
+    (K.email?`<li><svg><use href="#mail"/></svg><div><small>Email</small><a href="mailto:${escH(K.email)}">${escH(K.email)}</a></div></li>`:'')+
+    (K.instagram?`<li><svg><use href="#ig"/></svg><div><small>Instagram</small><a href="${escH(K.instagram)}" target="_blank" rel="noopener">${escH(K.instagram_naziv||'Instagram')}</a></div></li>`:'');
+  $('footInfo').innerHTML=(K.adresa?`<span><svg><use href="#pin"/></svg>${escH(K.adresa)}</span>`:'')+(K.telefon?`<span><svg><use href="#tel"/></svg>${escH(K.telefon)}</span>`:'')+(K.email?`<span><svg><use href="#mail"/></svg>${escH(K.email)}</span>`:'');
+  $('footSoc').innerHTML=[['instagram','ig','Instagram'],['facebook','fb','Facebook'],['tiktok','tt','TikTok']].filter(([k])=>K[k]).map(([k,ic,l])=>`<a href="${escH(K[k])}" target="_blank" rel="noopener" aria-label="${l}"><svg><use href="#${ic}"/></svg></a>`).join('');
+  document.querySelectorAll('.ig a').forEach(a=>{if(K.instagram){a.href=K.instagram;a.textContent=K.instagram_naziv||'Instagram'}});
+  if(st.step===2){buildDays();renderSlots()}
+}
+(async()=>{
+  if(CONTENT_ENDPOINT){try{const r=await fetch(CONTENT_ENDPOINT,{cache:'no-store'});if(r.ok)applyContent(await r.json())}catch(_){}}
+  restoreRet();
+  initEdit();
+})();
+
+// ====== Utisci – prave ocene sa servera (objavljuje ih salon u admin panelu) ======
+const OCENE_ENDPOINT=BOOKING_ENDPOINT?BOOKING_ENDPOINT.replace('rezervacije.php','ocene.php'):'';
+(async()=>{
+  if(!OCENE_ENDPOINT)return;               // pregled bez servera: ostaju primeri
+  try{
+    const r=await fetch(OCENE_ENDPOINT+'?limit=3',{cache:'no-store'});if(!r.ok)return;
+    const L=(await r.json()).ocene||[];
+    const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    $('tTrack').innerHTML=L.map(o=>`<figure class="t-card in"><div class="stars" aria-label="Ocena ${o.ocena} od 5">${'★'.repeat(o.ocena)}<span class="st-off">${'★'.repeat(5-o.ocena)}</span></div><blockquote>${esc(o.komentar)}</blockquote><figcaption><span class="av">${esc((o.ime||'?').trim()[0].toUpperCase())}</span><div><b>${esc(o.ime)}</b><small>${esc(o.tretman||'')}${o.tretman?' · ':''}${esc(o.datum)}</small></div></figcaption></figure>`).join('');
+    $('tEmpty').hidden=L.length>0;
+  }catch(_){}
+})();
+
+// ====== Dok je meni otvoren, sadržaj sajta se ne pomera ======
+(()=>{
+  const nv=document.getElementById('nav');if(!nv)return;
+  const html=document.documentElement,body=document.body;
+  const set=on=>{html.style.overflow=on?'hidden':'';html.style.overscrollBehavior=on?'none':''};
+  new MutationObserver(()=>set(nv.classList.contains('open'))).observe(nv,{attributes:true,attributeFilter:['class']});
+  // na telefonu blokiraj pomeranje stranice prstom (osim skrolovanja unutar dugačkog menija)
+  document.addEventListener('touchmove',e=>{
+    if(!nv.classList.contains('open'))return;
+    const inNav=nv.contains(e.target),scrollable=nv.scrollHeight>nv.clientHeight+2;
+    if(!inNav||!scrollable){if(e.cancelable)e.preventDefault()}
+  },{passive:false});
+  document.addEventListener('wheel',e=>{if(nv.classList.contains('open')&&!(nv.contains(e.target)&&nv.scrollHeight>nv.clientHeight+2))e.preventDefault()},{passive:false});
+})();
+
+// ====== Hamburger meni: zatvaranje prevlačenjem nagore (jedan potez) ======
+(()=>{
+  const nv=document.getElementById('nav');if(!nv)return;
+  let y0=0,x0=0,armed=false,closing=false;
+  const atBottom=()=>nv.scrollTop+nv.clientHeight>=nv.scrollHeight-2;
+  // ista animacija kao kad se meni otvara, samo unazad (skupljanje nagore)
+  function closeUp(){
+    if(closing)return;closing=true;armed=false;
+    nv.classList.remove('open');
+    setTimeout(()=>{closing=false},380);
+  }
+  nv.addEventListener('touchstart',e=>{
+    if(!nv.classList.contains('open')||e.touches.length!==1)return;
+    y0=e.touches[0].clientY;x0=e.touches[0].clientX;armed=atBottom();
+  },{passive:true});
+  nv.addEventListener('touchmove',e=>{
+    if(!armed)return;
+    const dy=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);
+    if(dy<0&&e.cancelable)e.preventDefault();
+    if(dy<-14&&Math.abs(dy)>dx)closeUp();
+    else if(dy>10)armed=false;
+  },{passive:false});
+})();
+
+// ====== Ikonica menija: ☰ → X (rotacija 90° udesno) ======
+(()=>{const nv=document.getElementById('nav'),bg=document.getElementById('burger');if(!nv||!bg)return;
+  const sync=()=>{const o=nv.classList.contains('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Zatvori meni':'Meni')};
+  new MutationObserver(sync).observe(nv,{attributes:true,attributeFilter:['class']});sync();})();
+</script>
+<script src="chat.js" defer></script>
+<script>
+// ====== Aplikacija sajta (PWA) – odvojena od CMS aplikacije (kao kod Džinića) ======
+(()=>{
+  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{}));
+  const INST='at-sajt-instalirano',zapamti=()=>{try{localStorage.setItem(INST,'1')}catch(e){}};
+  const kaoApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(kaoApp){zapamti();return}                      // otvoreno kao aplikacija – nema trake ni stavke u meniju
+  const li=document.querySelector('.js-app'),a=document.getElementById('appInstall'),ban=document.getElementById('appBanner'),btn=document.getElementById('apbBtn');
+  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),telefon=ios||/android/i.test(ua);
+  // Chrome/Edge sami jave kad aplikacija NIJE instalirana (beforeinstallprompt); ako ćute, aplikacija je već tu.
+  // Samo u pregledačima koji to ne javljaju (iPhone, Samsung, Xiaomi...) traka se na telefonu vidi uvek.
+  const javljaChrome=/Chrome\/\d/.test(ua)&&!/SamsungBrowser|MiuiBrowser|HeyTapBrowser|OPR\/|YaBrowser|UCBrowser|FBAN|FBAV|Instagram|; wv\)/.test(ua);
+  const rucno=ios||(telefon&&!javljaChrome);
+  let dp=null,instalirano=false;try{instalirano=localStorage.getItem(INST)==='1'}catch(e){}
+  const visina=()=>{document.documentElement.style.setProperty('--apb',ban&&!ban.hidden?ban.offsetHeight+'px':'0px')};
+  const prikazi=()=>{const on=!instalirano&&!!(dp||rucno);if(ban){ban.hidden=!on;document.body.classList.toggle('has-apb',on);visina()}if(li)li.hidden=!on};
+  prikazi();addEventListener('resize',visina);
+  if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(r=>{if(r&&r.length){instalirano=true;zapamti();prikazi()}}).catch(()=>{});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;instalirano=false;prikazi()});
+  addEventListener('appinstalled',()=>{dp=null;instalirano=true;zapamti();prikazi()});
+  function uputstvo(t){
+    let b=document.getElementById('appHint');if(b)b.remove();
+    b=document.createElement('div');b.id='appHint';b.className='apb-hint';b.setAttribute('role','dialog');
+    b.innerHTML=t||(ios?'<b>Dodajte aplikaciju na početni ekran</b>U Safariju dodirnite <b style="display:inline">Podeli</b> (kvadrat sa strelicom), pa <b style="display:inline">Dodaj na početni ekran</b>.'
+      :'<b>Instalirajte aplikaciju</b>Otvorite meni pregledača (⋮) i izaberite <b style="display:inline">Instaliraj aplikaciju</b> ili <b style="display:inline">Dodaj na početni ekran</b>.');
+    const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Zatvori');x.textContent='×';x.onclick=()=>b.remove();b.appendChild(x);
+    document.body.appendChild(b);
+  }
+  // Samsung Internet pravi aplikaciju za stari Android koju Google Play zaštita blokira → instalacija ide preko Chrome-a
+  const samsung=/SamsungBrowser/i.test(ua)&&/android/i.test(ua);
+  function uChrome(){const u=location.href;let otislo=false;const st=()=>{if(document.hidden)otislo=true};document.addEventListener('visibilitychange',st);
+    location.href='googlechrome://navigate?url='+encodeURIComponent(u);   // samo Chrome zna ovu adresu → nema pitanja „Samsung ili Chrome”
+    setTimeout(()=>{document.removeEventListener('visibilitychange',st);if(!otislo&&!document.hidden)location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end'},1600)}
+  if(samsung&&ban){const sp=ban.querySelector('.apb-t span');if(sp)sp.textContent='Instalacija se otvara u Chrome-u – brže zakazivanje i rezervacije uvek pri ruci.'}
+  async function instaliraj(e){
+    if(e)e.preventDefault();
+    if(samsung){uChrome();return}
+    if(dp){const p=dp;dp=null;try{p.prompt();const r=await p.userChoice;if(r.outcome==='accepted'){instalirano=true;zapamti()}else uputstvo('<b>Instaliranje je otkazano</b>Osvežite stranicu i dodirnite ponovo.')}catch(_){uputstvo()}prikazi();return}
+    uputstvo();
+  }
+  if(btn)btn.addEventListener('click',instaliraj);
+  if(a)a.addEventListener('click',instaliraj);
+})();
+</script>
+</body>
+</html>

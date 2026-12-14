@@ -1,0 +1,7 @@
+# AT Beauty Studio Ana Topalović
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /moje-rezervacije.html
+
+Sitemap: https://beautyat.rapicdev.rs/sitemap.xml
